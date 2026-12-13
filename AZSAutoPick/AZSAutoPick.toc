@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: AZS AutoPick
+## Notes: Empfiehlt Level-up- und Schmuckkarten nach Klassenprofil (alle Klassen). Du bestaetigst mit einer Taste.
+## Version: 12
+## Dependencies: AzerothSurvivors
+## SavedVariables: AZS_AUTOPICK
+AutoPick.lua

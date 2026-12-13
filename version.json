@@ -1,0 +1,26 @@
+{
+  "version": "1.7.0",
+  "notes": "Bis zu vier weitere PCs gleichzeitig steuern. Gehaltene Lauftasten kommen nach Zielwechsel und neuer Verbindung wieder an. Tasten werden nach einer Kameradrehung nicht mehr verzögert. Hinweis, wenn das Spiel auf dem anderen PC nicht vorne ist.",
+  "files": {
+    "Multibox.exe": {
+      "sha256": "7a50cc1a01a489b50393c9d9279e7e823af6adc343637e97f020d3299ee5ffa5",
+      "size": 12733374
+    },
+    "Multibox-Empfaenger.exe": {
+      "sha256": "48d92d96c6239930b9a3bbee13b5056ac9045d883118bfe1a523508173a28987",
+      "size": 12713457
+    },
+    "Anleitung.html": {
+      "sha256": "d6cad8a051133fdb2d3c59b1fb67b85b93ee67331e5a3fcba2434ca61e723e38",
+      "size": 96575
+    },
+    "AZSAutoPick/AZSAutoPick.toc": {
+      "sha256": "94b68e1da3b9aae733c68edcae839b563da97c495c465d70805c71e2cdf1fe69",
+      "size": 252
+    },
+    "AZSAutoPick/AutoPick.lua": {
+      "sha256": "df302620de013beb7b8d88283fb65946be634d8d56060ad2d026aac0bb9f9e8e",
+      "size": 99451
+    }
+  }
+}

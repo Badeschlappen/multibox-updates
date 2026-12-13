@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multibox &amp; AutoPick – Anleitung</title>
+<style>
+  :root { --blue:#2b5fb3; --green:#2e9a5a; --gold:#b07d00; --ink:#1b2333; --muted:#5b6578; --line:#e3e7ee; --bg:#f6f8fb; --green-ink:#1f7a44; --gold-ink:#7a5600; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; font:16px/1.6 "Segoe UI", system-ui, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 900px; margin: 0 auto; padding: 40px 24px 96px; }
+  h1 { font-size: 2.1rem; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 28px; font-size: 1.1rem; }
+  h2 { font-size: 1.45rem; margin: 48px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+  h2 .tag { font-size: .7rem; vertical-align: middle; padding: 2px 8px; border-radius: 99px; margin-left: 8px; font-weight: 600; }
+  .t-mb { background:#e3ecfa; color:var(--blue); } .t-ap { background:#fff1cc; color:var(--gold-ink); }
+  h3 { font-size: 1.08rem; margin: 26px 0 8px; scroll-margin-top: 16px; }
+  nav.toc { background:#fff; border:1px solid var(--line); border-radius:12px; padding: 14px 22px; columns: 2; column-gap: 32px; }
+  nav.toc a { color: var(--ink); text-decoration: none; display:block; padding: 2px 0; break-inside: avoid; }
+  nav.toc a:hover { color: var(--blue); }
+  nav.toc .grp { font-weight: 700; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; margin-top: 6px; break-after: avoid; break-inside: avoid; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .card.pc1 { border-top: 4px solid var(--blue); } .card.pc2 { border-top: 4px solid var(--green); } .card.ap { border-top: 4px solid #e0a800; }
+  .card h3 { margin-top: 0; }
+  code, kbd { font-family: Consolas, monospace; font-size: .9em; }
+  kbd { background:#fff; border:1px solid #c9d0db; border-bottom-width:2px; border-radius:5px; padding:1px 7px; white-space: nowrap; }
+  code { background:#eef1f6; border-radius:4px; padding:1px 5px; word-break: break-word; }
+  pre { background:#1b2333; color:#e8eef7; padding:14px 16px; border-radius:10px; overflow:auto; font-size:.88rem; line-height:1.5; }
+  pre code { background:none; padding:0; color:inherit; }
+  table { width:100%; border-collapse: collapse; background:#fff; border:1px solid var(--line); border-radius: 10px; overflow:hidden; margin: 8px 0; }
+  th, td { text-align:left; padding: 8px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background:#eef1f6; font-weight:600; }
+  tr:last-child td { border-bottom: 0; }
+  td small { color: var(--muted); }
+  ol li, ul li { margin: 4px 0; }
+  .flow { display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; margin: 12px 0; }
+  .box { padding:8px 12px; border-radius:8px; font-weight:600; font-size:.95rem; }
+  .b1 { background:#e3ecfa; color:var(--blue); } .b2 { background:#e1f4e8; color:var(--green-ink); } .bn { background:#fff5d6; color:#8a6400; }
+  .arrow { color: var(--muted); font-size: 1.3rem; }
+  .note { background:#fff8e6; border-left: 4px solid #e0a800; padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
+  .tip { background:#eaf5ee; border-left: 4px solid var(--green); padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
+  .warn { background:#fdecec; border-left: 4px solid #c0392b; padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
+  .badge { display:inline-block; font-size:.75rem; font-weight:600; padding:1px 8px; border-radius:99px; }
+  .g { background:#e1f4e8; color:var(--green-ink); } .e { background:#eef1f6; color:var(--muted); }
+  .chat { background:#0f1420; color:#d8dde8; font-family: Consolas, monospace; font-size:.88rem; padding: 12px 16px; border-radius:10px; }
+  .chat .ap { color:#69ccf0; }
+  main a { color: var(--blue); }
+  @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } nav.toc { columns: 1; }
+    table { display:block; overflow-x:auto; } }
+  @media print { pre, .chat { background:#fff; color:#000; border:1px solid #999; } .chat .ap { color:#000; }
+    nav.toc { columns:1; } h2, h3 { break-after:avoid; } tr, .note, .tip, .warn, .card { break-inside:avoid; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Multibox &amp; AutoPick</h1>
+<p class="lead">Werkzeuge für Azeroth Survivors: Reborn – zwei Helden gleichzeitig steuern und sich die passende Level-up-Karte nach Build anzeigen lassen.</p>
+
+<nav class="toc">
+  <div class="grp">Überblick</div>
+  <a href="#was">Was ist was?</a>
+  <a href="#setup">Installation mit dem Setup</a>
+  <a href="#schnellstart">Schnellstart</a>
+  <div class="grp">Multibox</div>
+  <a href="#mb-einrichten">Einrichtung mit zwei PCs</a>
+  <a href="#mb-mehrere">Mehr als zwei PCs</a>
+  <a href="#mb-bedienung">Bedienung &amp; Tasten</a>
+  <a href="#mb-hotkeys">Tasten ändern</a>
+  <a href="#mb-ziele">Ziele</a>
+  <a href="#mb-maus">Maus</a>
+  <a href="#mb-overlay">Overlay</a>
+  <a href="#mb-pc2">Eingaben auf PC 2</a>
+  <a href="#mb-fenster">Programmfenster erklärt</a>
+  <a href="#mb-probleme">Probleme lösen</a>
+  <div class="grp">AutoPick</div>
+  <a href="#ap-was">Was AutoPick macht</a>
+  <a href="#ap-install">Installation von Hand</a>
+  <a href="#ap-fenster">Einstellfenster</a>
+  <a href="#ap-befehle">Befehle im Chat</a>
+  <a href="#ap-entscheidung">So entscheidet AutoPick</a>
+  <a href="#ap-schmuck">Schmuck bewerten</a>
+  <a href="#ap-gold">Würfeln für Gold</a>
+  <a href="#ap-profile">Alle Klassenprofile</a>
+  <a href="#ap-anpassen">Profile anpassen</a>
+  <a href="#ap-grenzen">Grenzen</a>
+  <a href="#ap-probleme">Probleme lösen</a>
+  <div class="grp">Allgemein</div>
+  <a href="#mb-update">Updates</a>
+  <a href="#sicherheit">Sicherheit &amp; Fairness</a>
+  <a href="#dateien">Dateien im Überblick</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 id="was">Was ist was?</h2>
+<div class="cards">
+  <div class="card pc1">
+    <h3>Multibox.exe</h3>
+    <span class="badge" style="background:#e3ecfa;color:var(--blue)">PC 1 · blau</span><br>
+    Fängt deine Tasten (und auf Wunsch die Maus) ab und schickt sie an weitere Spielfenster und/oder an PC 2.
+  </div>
+  <div class="card pc2">
+    <h3>Multibox-Empfaenger.exe</h3>
+    <span class="badge" style="background:#e1f4e8;color:var(--green-ink)">PC 2 · grün</span><br>
+    Nimmt die Eingaben von PC 1 über NetBird an und gibt sie ans Spiel auf PC 2 weiter.
+  </div>
+  <div class="card ap">
+    <h3>AutoPick (Addon)</h3>
+    <span class="badge" style="background:#fff1cc;color:var(--gold-ink)">im Spiel · jeder PC</span><br>
+    Zeigt beim Level-up und in Truhen, welche Karte zum Build deiner Klasse passt. Du bestätigst mit einer Taste.
+  </div>
+</div>
+
+<div class="flow">
+  <span class="box b1">Du an PC 1</span><span class="arrow">→</span>
+  <span class="box b1">Multibox.exe</span><span class="arrow">→</span>
+  <span class="box bn">NetBird</span><span class="arrow">→</span>
+  <span class="box b2">Empfänger</span><span class="arrow">→</span>
+  <span class="box b2">Spiel auf PC 2</span>
+</div>
+<p>Du läufst und weichst aus – <b>Multibox</b> sorgt dafür, dass Held 2 mitläuft, und <b>AutoPick</b> zeigt auf beiden
+PCs, welche Karte passt, damit du nicht lange lesen musst. Die Karte nimmst du selbst mit einer Taste.</p>
+
+<div class="note"><b>Warum zwei PCs?</b> Das Spiel erlaubt nur ein laufendes Spiel pro Installation. Mit zwei PCs hat
+jeder seine eigene Installation – das ist der vorgesehene Weg.</div>
+<p><b>Die Namen in dieser Anleitung:</b> <b>PC 1</b> ist der PC, an dem du spielst. <b>PC 2</b> ist der zweite PC.
+Im Programm heißt PC 2 „Netzwerk-PC“. <b>Held 2</b> ist der Held auf PC 2. Der <b>Empfänger</b> ist das Programm
+„Multibox-Empfänger“ auf PC 2.</p>
+
+<!-- ============================================================ -->
+<h2 id="setup">Installation mit dem Setup</h2>
+<p>Am einfachsten geht alles mit <code>Multibox-Setup.exe</code>. Du bekommst die Datei im Download-Projekt auf GitHub:
+<a href="https://github.com/Badeschlappen/multibox-updates">github.com/Badeschlappen/multibox-updates</a>. Dort auf „Multibox-Setup.exe herunterladen“ klicken.
+Auf jedem der beiden PCs einmal ausführen:</p>
+<ol>
+  <li><b>Auswählen, welcher PC das ist:</b> „PC 1 – hier spiele ich“ installiert Multibox und AutoPick,
+      „PC 2 – der zweite PC“ den Empfänger und AutoPick. Mit „Selbst auswählen“ nimmst du nur, was du brauchst.</li>
+  <li><b>Spielordner bestätigen:</b> Das Setup schlägt den üblichen Ordner von Azeroth Survivors vor und kopiert AutoPick
+      dort nach <code>Interface\AddOns</code>. Liegt dein Spiel woanders, wählst du den Ordner mit <code>AzerothSurvivorsGame.exe</code>.</li>
+  <li><b>Fertig:</b> Die Programme und diese Anleitung stehen im Startmenü unter „Multibox“, die Programme auf Wunsch
+      auch auf dem Desktop. Installiert wird nach <code>%LOCALAPPDATA%\Programs\Multibox</code>.</li>
+</ol>
+<p>Das Setup braucht keine Administratorrechte. Entfernen lässt sich alles über <b>Einstellungen → Apps</b>; dabei werden
+auch der AutoPick-Ordner im Spiel und die gespeicherten Einstellungen samt Passwort gelöscht. Windows kann beim Start des Setups warnen, weil
+es nicht signiert ist: „Weitere Informationen“ → „Trotzdem ausführen“.</p>
+<p>Neue Versionen holen sich die Programme danach selbst (siehe <a href="#mb-update">Updates</a>). Ohne Setup geht es
+von Hand: siehe <a href="#ap-install">AutoPick von Hand installieren</a>.</p>
+
+<h2 id="schnellstart">Schnellstart</h2>
+<p>Der kurze Weg. Jeder Schritt steht ausführlich unter <a href="#mb-einrichten">Einrichtung mit zwei PCs</a>.</p>
+<ol>
+  <li>Auf beiden PCs <code>Multibox-Setup.exe</code> herunterladen und ausführen (<a href="#setup">Details</a>).
+      Die Datei liegt hier: <a href="https://github.com/Badeschlappen/multibox-updates">github.com/Badeschlappen/multibox-updates</a>.</li>
+  <li><b>PC 2:</b> Den Empfänger starten, Passwort eintragen, <b>Starten</b> (<a href="#mb-schritt1">Schritt 1</a>).</li>
+  <li><b>PC 1:</b> Multibox starten, unter „NetBird-PC“ PC 2 wählen, dasselbe Passwort, <b>Verbinden</b>
+      (<a href="#mb-schritt2">Schritt 2</a>).</li>
+  <li>Auf beiden PCs das Spiel starten und derselben geschlossenen Koop-Lobby beitreten.</li>
+  <li>Solange die Weiterleitung noch aus ist: im Spiel auf beiden PCs <code>/ap status</code> eingeben
+      (lang: <code>/autopick status</code>). Es sollte „an“ und das Profil deiner Klasse zeigen.</li>
+  <li>Auf PC 2 einmal ins Spielfenster klicken. Auf PC 1 das Spiel nach vorne holen und <kbd>Rollen</kbd> drücken.
+      Im Empfänger auf PC 2 steht dann „PC 1: sendet“ (<a href="#mb-schritt3">Schritt 3</a>).</li>
+  <li>Erscheinen Karten, markiert AutoPick seine Empfehlung. Mit <kbd>Y</kbd>, <kbd>Enter</kbd> oder der Zahl auf der Markierung nimmst du sie.</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2 id="mb-einrichten">Einrichtung mit zwei PCs <span class="tag t-mb">Multibox</span></h2>
+
+<h3 id="mb-voraus">Voraussetzungen</h3>
+<ul>
+  <li>Auf beiden PCs ist <b>NetBird</b> installiert und verbunden. NetBird verbindet zwei PCs über das Internet so, als
+      stünden sie im selben Heimnetz. Stehen beide PCs wirklich im selben Heimnetz, geht es auch ohne NetBird: Der
+      Empfänger zeigt dann seine Adresse im Heimnetz, und du trägst sie auf PC 1 bei „IP-Adresse“ von Hand ein.
+      Auf PC 2 muss dafür der Schalter „Nur über NetBird annehmen“ aus sein.</li>
+  <li>Auf beiden PCs ist das Spiel installiert, jeweils mit eigenem Account.</li>
+  <li>Das Spiel läuft im <b>Fenster- oder randlosen Modus</b>, nicht im exklusiven Vollbild.</li>
+  <li>Kein Python nötig – die EXEs laufen so.</li>
+</ul>
+
+<h3 id="mb-schritt1">Schritt 1 – PC 2 vorbereiten</h3>
+<ol>
+  <li>Auf PC 2 den Empfänger starten: Startmenü → „Multibox“ → „Multibox-Empfänger“.</li>
+  <li>Ein <b>Passwort</b> eintragen – frei wählbar, aber eines, das du sonst nirgends benutzt (höchstens 255 Zeichen).</li>
+  <li>Den Schalter <b>„Nur über NetBird annehmen (empfohlen)“</b> eingeschaltet lassen. Ist er an und NetBird fehlt,
+      startet der Empfänger nicht. Im Protokoll steht dann, dass NetBird nicht gefunden wurde. NetBird starten und
+      „Neu prüfen“ klicken, oder den Schalter ausschalten.</li>
+  <li>Optional bei „Nur diese IP (PC 1)“ die NetBird-IP von PC 1 eintragen – dann darf sich nur PC 1 verbinden.</li>
+  <li><b>Starten</b> klicken. Fragt die Windows-Firewall, den Zugriff erlauben.</li>
+  <li>Die Adresse im Bereich „Adresse dieses PCs – auf PC 1 eintragen“ merken (z. B. <code>100.76.x.y</code>).
+      Der Knopf „Kopieren“ legt sie in die Zwischenablage. Beim Start steht dort kurz „NetBird wird geprüft …“.
+      Hast du NetBird erst danach gestartet, klick auf „Neu prüfen“.</li>
+  <li>Soll der Empfänger künftig von selbst loslegen: den Schalter <b>„Beim Programmstart gleich starten“</b> einschalten.
+      Ohne diesen Schalter startet er nur nach einem Update-Neustart von selbst, wenn er vorher lief. Nach einem Absturz
+      oder nach dem Herunterfahren nicht.</li>
+</ol>
+
+<h3 id="mb-schritt2">Schritt 2 – PC 1 verbinden</h3>
+<ol>
+  <li>Auf PC 1 Multibox starten: Startmenü → „Multibox“ → „Multibox“.</li>
+  <li>Unter <b>NetBird-PC</b> den PC 2 wählen – die IP wird eingetragen. Fehlt er: <kbd>↻</kbd> oder IP von Hand.</li>
+  <li>Dasselbe <b>Passwort</b> wie auf PC 2 eintragen.</li>
+  <li>Soll auch die Maus mitgehen: den Schalter <b>„Maus übertragen (Bewegung, Klicks, Mausrad)“</b> einschalten.</li>
+  <li><b>Verbinden</b> klicken. Daneben steht zuerst gelb „verbunden · Weiterleitung ist aus“. Das ist richtig so,
+      die Weiterleitung schaltest du erst in Schritt 3 ein. In der Zeile darunter steht, was PC 2 meldet, zum Beispiel
+      „PC 2: Eingaben kommen an“ oder „PC 2: dort läuft kein Spiel“ (siehe <a href="#mb-meldungen">Meldungen</a>).
+      Auf PC 2 steht grün „Verbunden mit …“ und die Adresse von PC 1.</li>
+  <li>Soll Multibox künftig von selbst verbinden: den Schalter <b>„Beim Start verbinden“</b> einschalten.</li>
+</ol>
+
+<h3 id="mb-schritt3">Schritt 3 – Spielen</h3>
+<ol>
+  <li>Auf beiden PCs das Spiel starten und in dieselbe <b>geschlossene</b> Koop-Lobby gehen.</li>
+  <li>Auf <b>PC 2</b> einmal ins Spielfenster klicken, damit es vorne ist.</li>
+  <li>Auf <b>PC 1</b> das Spiel nach vorne holen und <kbd>Rollen</kbd> drücken.</li>
+</ol>
+<div class="tip">IP, Port, Passwort und Schalter merken sich beide Programme. Beim nächsten Mal reicht: starten →
+<b>Starten</b> bzw. <b>Verbinden</b>. Änderst du im Empfänger Passwort, Port oder IP, gilt das erst nach „Stoppen“ und „Starten“.</div>
+<div class="note"><b>Stand der Prüfung:</b> Die Programme sind nur mit nachgestellten Eingaben und auf einem PC geprüft.
+Mit zwei PCs und im Spiel ist die neue Version noch nicht bestätigt. Bewegt sich Held 2 nicht, hilft
+<a href="#mb-probleme">Probleme lösen</a>.</div>
+<div class="tip"><b>Beide PCs auf demselben Stand halten:</b> Eine alte und eine neue Version verbinden sich noch. Im
+Protokoll steht dann „PC 2 hat eine ältere Version. Bitte dort aktualisieren.“ oder auf PC 2 „PC 1 hat eine ältere
+Version von Multibox. Bitte dort aktualisieren.“ Aktualisiere dann den genannten PC (siehe <a href="#mb-update">Updates</a>).</div>
+
+<!-- ============================================================ -->
+<h2 id="mb-mehrere">Mehr als zwei PCs <span class="tag t-mb">Multibox</span></h2>
+<p>Von PC 1 aus kannst du bis zu <b>vier</b> andere PCs steuern, zusammen also fünf Helden. Auf jedem der anderen PCs
+laufen das Spiel und der Empfänger, so wie oben für PC 2 beschrieben.</p>
+<ol>
+  <li>Auf PC 1 im Bereich „Andere PCs“ auf <b>PC 2</b> klicken und Adresse und Passwort eintragen.</li>
+  <li>Auf <b>PC 3</b>, <b>PC 4</b> und <b>PC 5</b> klicken und dort dasselbe tun. Bleibt das Passwort leer, gilt das von PC 2.
+  Nicht benutzte PCs bleiben leer.</li>
+  <li>Auf <b>Verbinden</b> klicken. Oben steht zum Beispiel „3 von 4 verbunden“, darunter hat jeder PC seine eigene Zeile.</li>
+</ol>
+<p>Im Ziel „Alle + 4 Netzwerk-PCs“ bekommen alle Helden deine Tasten. Mit „Nur PC 3“ steuerst du nur den Helden auf PC 3,
+zum Beispiel um ihn zurückzuholen. Die Taste „Ziel wechseln“ (<kbd>Pos1</kbd>) geht alle Ziele der Reihe nach durch. Fällt
+ein PC aus, laufen die anderen weiter, und Multibox verbindet ihn neu. Änderst du eine Adresse, einmal trennen und neu
+verbinden.</p>
+<p>Damit die Helden möglichst gleich laufen: auf allen PCs dieselbe Bildrate einstellen, mit der Maus steuern und das Spiel
+auf den anderen PCs vorne lassen. Ist es dort nicht vorne, laufen die Helden zwar, drehen sich aber nicht mit; das Overlay
+zeigt dann „Spiel nicht vorne auf PC 2“.</p>
+<p>Die Helden laufen nicht von selbst hinterher. Sie machen nur, was du gerade drückst, und können an Hindernissen
+auseinanderlaufen. Ob das Spiel fünf Spieler in einen Lauf lässt, ist nicht geprüft.</p>
+
+<h2 id="mb-bedienung">Bedienung &amp; Tasten <span class="tag t-mb">Multibox</span></h2>
+<table>
+  <tr><th>Taste</th><th>Funktion</th></tr>
+  <tr><td><kbd>Rollen</kbd></td><td>Weiterleitung an / aus. Beim Start ist sie aus.</td></tr>
+  <tr><td><kbd>Pos1</kbd></td><td>Ziel wechseln: Alle → Fenster 1 → Fenster 2 → … → Nur Netzwerk-PC → Alle</td></tr>
+  <tr><td><kbd>Einfg</kbd></td><td>Spielfenster auf diesem PC nebeneinander anordnen</td></tr>
+  <tr><td><kbd>Ende</kbd></td><td>Overlay ein / aus</td></tr>
+  <tr><td><kbd>Pause</kbd></td><td>Multibox beenden</td></tr>
+</table>
+<p>Das sind die <b>Standardtasten</b>. Sie wirken nur, solange ein <b>Spielfenster vorne</b> ist, und kommen dann nicht
+im Spiel an. Im Browser oder Discord tippst du ganz normal. Alles geht auch per Knopf im Multibox-Fenster.</p>
+<p>Die <kbd>Windows</kbd>-Taste, <kbd>Alt</kbd>+<kbd>Tab</kbd> und <kbd>Alt</kbd>+<kbd>Esc</kbd> bleiben immer auf PC 1.
+Sie gehen nie an PC 2. So kommst du jederzeit aus dem Spiel heraus.</p>
+
+<h3 id="mb-hotkeys">Tasten ändern</h3>
+<ol>
+  <li>Im Multibox-Fenster im Bereich <b>Tasten</b> auf die Taste klicken, die du ändern willst. Dort steht dann „Taste drücken …“.</li>
+  <li>Die neue Taste drücken. Kombinationen gehen auch: <kbd>Strg</kbd>, <kbd>Alt</kbd> oder <kbd>Umschalt</kbd> halten
+      und dann die Taste drücken, z. B. <kbd>Strg</kbd>+<kbd>F1</kbd>.</li>
+</ol>
+<ul>
+  <li><kbd>Esc</kbd> bricht ab, <kbd>Rücktaste</kbd> entfernt die Taste ganz (die Funktion geht dann nur noch per Knopf).</li>
+  <li>Vergibst du eine Taste doppelt, verliert die andere Funktion sie. Das steht dann im Protokoll.</li>
+  <li>Legst du eine Funktion auf eine übliche Spieltaste (Buchstabe, Ziffer, Leertaste, Enter, Pfeiltaste), warnt das
+      Protokoll: „Achtung: … ist eine übliche Spieltaste. Als Hotkey kommt sie im Spiel nicht mehr an.“</li>
+  <li>„Auf Standard zurücksetzen“ stellt Rollen, Pos1, Einfg, Ende und Pause wieder her.</li>
+  <li>Die Belegung wird gespeichert und gilt nur auf diesem PC.</li>
+</ul>
+<div class="tip">Nimm Tasten, die du im Spiel nicht brauchst, etwa <kbd>F9</kbd> bis <kbd>F12</kbd> oder eine Kombination
+mit <kbd>Strg</kbd>. Eine Taste, die als Hotkey belegt ist, kommt im Spiel nicht mehr an.<br>
+<b>Achtung mit AutoPick:</b> <kbd>Y</kbd> nimmt dort die Empfehlung an. Leg deshalb keinen Hotkey auf Y, sonst kommt die Taste
+im Spiel nicht mehr an (siehe <a href="#ap-taste">Bestätigen mit Y</a>).</div>
+<div class="note"><b>Chatten:</b> Vorher <kbd>Rollen</kbd> drücken, sonst landet dein Text auch bei Held 2.</div>
+
+<h3 id="mb-ziele">Ziele</h3>
+<table>
+  <tr><th>Ziel</th><th>Was passiert</th><th>Wofür</th></tr>
+  <tr><td><b>Alle</b><br><small>heißt „Alle + Netzwerk-PC“, sobald PC 2 verbunden ist</small></td><td>Dein Held und Held 2 bekommen deine Eingaben.</td><td>Normales Spielen – alle laufen gemeinsam.</td></tr>
+  <tr><td><b>Nur Fenster N</b></td><td>Nur dieses lokale Spielfenster bekommt die Eingaben, auch wenn ein anderes vorne ist.</td><td>Mehrere Spiele auf einem PC.</td></tr>
+  <tr><td><b>Nur Netzwerk-PC</b></td><td>Nur Held 2 auf PC 2 bewegt sich, dein Held bleibt stehen.</td><td>Held 2 zurückholen, wenn er hängt.</td></tr>
+</table>
+<p><b>Keine hängenden Tasten:</b> Beim Umschalten und beim Ausschalten werden alle gedrückten Tasten und Maustasten
+losgelassen. Lässt du eine Taste los, kommt das auf PC 2 immer an, auch wenn du auf PC 1 inzwischen aus dem Spiel
+gewechselt hast. Verliert das Spiel auf PC 1 den Vordergrund, lässt PC 2 alles los. Dasselbe gilt beim Sperrbildschirm,
+bei einer Sicherheitsabfrage von Windows und bei <kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>Entf</kbd> auf PC 1.</p>
+<p>Im Ziel „Nur Netzwerk-PC“ bekommt dein eigenes Spiel die Tasten nicht. Ist PC 2 gerade nicht verbunden, hält Multibox
+keine Tasten zurück: Dein eigenes Spiel bekommt sie dann wieder.</p>
+<p>„Nur Fenster N“ und „Fenster nebeneinander“ sind nur für mehrere Spielfenster auf demselben PC gedacht. Mit zwei PCs
+läuft auf jedem PC ein Spiel, dann brauchst du beides nicht. Unter „Ziel“ steht im Programm dazu der Hinweis: „Andere
+Spielfenster auf diesem PC reagieren bei diesem Spiel nicht auf weitergeleitete Tasten. Zuverlässig ist nur der Weg über
+PC 2.“ Verschwindet das Zielfenster, schaltet sich die Weiterleitung aus. Im Protokoll steht dann „Das Zielfenster gibt es
+nicht mehr. Die Weiterleitung ist ausgeschaltet.“</p>
+
+<h3 id="mb-maus">Maus</h3>
+<ul>
+  <li>Übertragen werden Bewegung, Links-, Rechts-, Mittelklick und Mausrad – solange der Zeiger über der Spielfläche von PC 1 ist.
+      Die Spielfläche ist das Bild des Spiels ohne Titelleiste und Rahmen. Klicks auf Titelleiste oder Rahmen gehen nicht an PC 2.</li>
+  <li>Die Position wird auf die Spielfläche auf PC 2 umgerechnet; verschiedene Auflösungen sind kein Problem.
+      Unterschiedliche Fenstergrößen können aber Menüs leicht versetzt treffen – am besten gleiche Größe auf beiden PCs.</li>
+  <li>Auf PC 2 bewegt sich der echte Mauszeiger mit, solange das Spiel dort vorne ist
+      (siehe <a href="#mb-pc2">Eingaben auf PC 2</a>). Klicks und Mausrad wirken an der Stelle, die PC 1 zuletzt
+      gemeldet hat. Kennt PC 2 noch keine Stelle, verwirft er den Klick. Dann auf PC 1 die Maus einmal bewegen.</li>
+  <li>Im Ziel „Nur Netzwerk-PC“ gehen Klicks nur an PC 2; dein Zeiger bewegt sich auf PC 1 trotzdem.</li>
+  <li>Lokal (mehrere Fenster auf PC 1) wird die Maus nicht weitergeleitet.</li>
+</ul>
+<p id="mb-kamera"><b>Kamera drehen:</b> Hältst du die Maustaste und drehst die Kamera, geht deine Mausbewegung mit an PC 2
+(ab Version 1.6.2 auf <b>beiden</b> PCs). „Vorwärts“ heißt für jeden Helden: dorthin, wo seine Kamera hinschaut. Damit beide in
+dieselbe Richtung laufen, müssen die Kameras gleich stehen und sich gleich schnell drehen:</p>
+<ul>
+  <li>In den Spieleinstellungen auf beiden PCs dasselbe <b>Mausblicktempo</b> einstellen, „Maus umkehren“ gleich lassen und den
+      <b>Kamerafolgestil</b> auf „Nie anpassen“ stellen. Sonst dreht das Spiel die Kameras von selbst verschieden.</li>
+  <li>Zu Beginn die Weiterleitung ausschalten und beide Kameras in dieselbe Richtung drehen. Dann einschalten.</li>
+  <li>Laufen die Helden später auseinander, kurz ausschalten, eine Kamera nachdrehen und wieder einschalten. Multibox
+      überträgt nur die Bewegung und kann die Blickrichtung des anderen Spiels nicht auslesen.</li>
+  <li>Dreht eine Kamera trotz gleicher Einstellungen weiter als die andere, hilft auf PC 2 das Feld <b>„Kameradrehung %“</b>
+      (ab Version 1.6.6). 100 ist die gleiche Drehung wie auf PC 1. Dreht PC 1 weiter, eine größere Zahl eintragen, zum
+      Beispiel 110. Dreht PC 2 weiter, eine kleinere. Die Zahl gilt sofort, erlaubt sind 25 bis 400.</li>
+</ul>
+
+<h3 id="mb-overlay">Overlay</h3>
+<p>Oben links auf jedem Spielfenster von PC 1 sitzt eine kleine Anzeige:
+<span class="badge g">grün</span> = bekommt gerade deine Eingaben,
+<span class="badge e">grau</span> = nicht. Dazu Fensternummer, „vorne“ und der aktuelle Modus.
+Klicks gehen hindurch, es nimmt dem Spiel nie den Fokus.</p>
+<p>Stimmt etwas nicht, wird die Anzeige <b>rot</b> und nennt das Problem. So siehst du es, ohne das Spiel zu verlassen:
+„PC 2 getrennt“, „kein Spiel auf PC 2“, „Spiel nicht vorne auf PC 2“, „Windows blockiert auf PC 2“, „Tasten kommen
+nicht an“ oder „Spiel läuft als Administrator“. Was dann hilft, steht unter <a href="#mb-probleme">Probleme lösen</a>.</p>
+
+<h2 id="mb-pc2">Eingaben auf PC 2 <span class="tag t-mb">Multibox</span></h2>
+<p>Der Empfänger gibt Tasten und Maus als echte Eingaben ans Spiel. Das geht nur, solange das Spielfenster auf PC 2
+vorne ist. Ist dort ein anderes Programm vorne, bekommt dieses andere Programm deine Tasten nicht. Je nach Schalter
+holt der Empfänger das Spiel nach vorne oder verwirft die Eingaben.</p>
+<table>
+  <tr><th>Schalter</th><th>Was passiert</th></tr>
+  <tr><td><b>Spiel nach vorne holen, wenn Eingaben kommen</b> (Standard: an)</td><td>Liegt das Spiel hinter einem anderen
+      Fenster, holt der Empfänger es nach vorne, sobald PC 1 etwas schickt. Er drückt dafür selbst keine Taste. Klappt es
+      nicht, verwirft er die Eingabe, und PC 1 zeigt „PC 2: Spiel dort nicht vorne“. Dann auf PC 2 einmal ins
+      Spielfenster klicken. Ist der Schalter aus, werden Eingaben verworfen, bis du selbst ins Spielfenster klickst.</td></tr>
+  <tr><td><b>Nur als Fensternachricht</b> (Standard: aus)</td><td>Schickt Tasten und Klicks als Nachricht direkt an das
+      Spielfenster, ohne dass es vorne sein muss. Die <b>Kamera</b> dreht sich nur mit, solange das Spiel auf PC 2 vorne ist.
+      Kommen Tasten so nicht an, den Schalter ausschalten.</td></tr>
+</table>
+<p>Unter dem Status zeigt der Empfänger zwei Dinge:</p>
+<ul>
+  <li><b>Was angekommen ist:</b> zum Beispiel „12 Tasten, 40 Maus empfangen · zuletzt W gedrückt vor 2 s · Spiel vorne“.
+      Am Ende steht „Spiel vorne“, „Spiel NICHT vorne“, „Spiel nicht gefunden“ oder „Windows blockiert die Eingaben“.</li>
+  <li><b>Loslassen:</b> Verliert das Spiel auf PC 2 den Vordergrund, lässt der Empfänger alle gehaltenen Tasten los. Im
+      Protokoll steht dann „Spiel ist nicht mehr vorne – gehaltene Tasten wurden losgelassen.“</li>
+  <li><b>Was PC 1 meldet:</b> Multibox sagt jede Sekunde, ob es sendet und wenn nicht, warum. Was die einzelnen Meldungen
+      bedeuten, steht unter <a href="#mb-meldungen">Meldungen von PC 1</a>.</li>
+</ul>
+<p>Der Empfänger meldet seinen Zustand auch an PC 1 zurück. Multibox zeigt ihn dort in der Zeile unter dem Status.</p>
+<p>Laufen auf PC 2 zwei Spielfenster, bekommt das Fenster die Eingaben, das gerade vorne ist.</p>
+<p>Auf PC 1 gilt dasselbe wie immer: Multibox leitet Tasten nur weiter, solange ein Spielfenster vorne ist, und die Maus
+nur, solange der Zeiger über der Spielfläche steht.</p>
+
+<h2 id="mb-fenster">Programmfenster erklärt <span class="tag t-mb">Multibox</span></h2>
+<p>Beide Fenster zeigen ihre Bereiche in zwei Spalten nebeneinander. Ziehst du ein Fenster schmaler, rutschen die
+Bereiche untereinander. Passt nicht alles in die Höhe, zum Beispiel auf einem kleinen Bildschirm, erscheint rechts eine
+Scrollbar, und das Mausrad scrollt. Die Fenster öffnen sich nie größer als der Bildschirm.</p>
+<p>Das Fenster von <b>Multibox</b>:</p>
+<table>
+  <tr><th>Bereich</th><th>Inhalt</th></tr>
+  <tr><td><b>Oben rechts</b></td><td>Anzahl gefundener Spielfenster („kein Spielfenster“, „1 Spielfenster“) und der Update-Knopf. Bei einem Problem steht dort rot „Spiel läuft als Administrator“ oder „Tasten kommen nicht an“.</td></tr>
+  <tr><td><b>Weiterleitung</b></td><td>Großer An/Aus-Knopf, Auswahl des Ziels, Knopf „Fenster nebeneinander“, ein Hinweis zu anderen Spielfenstern auf demselben PC, Schalter „Overlay auf den Spielfenstern anzeigen“.</td></tr>
+  <tr><td><b>Andere PCs (bis zu 4)</b></td><td>Auswahl, für welchen PC die Felder gelten (PC 2 bis PC 5), Liste der NetBird-PCs mit <kbd>↻</kbd>, darunter die eigene Adresse („Dieser PC: …“), IP-Adresse, Port (Standard 47777), Passwort, Schalter „Maus übertragen“ und „Beim Start verbinden“, Knopf „Verbinden“ oder „Trennen“. Daneben steht der Status, darunter für jeden PC seine Meldung (siehe <a href="#mb-meldungen">Meldungen</a>).</td></tr>
+  <tr><td><b>Tasten – zum Ändern anklicken</b></td><td>Die fünf Tasten und „Auf Standard zurücksetzen“ (siehe <a href="#mb-hotkeys">Tasten ändern</a>).</td></tr>
+  <tr><td><b>Protokoll</b></td><td>Was gerade passiert: Verbindung, Fehler, Zielwechsel. Bei Problemen zuerst hier schauen. Das Protokoll behält die letzten 2000 Zeilen.</td></tr>
+</table>
+<p>Das Mausrad scrollt nur das Fenster. Über einer Auswahlliste ändert es die Auswahl nicht.</p>
+<p>Der <b>Empfänger</b> hat vier Bereiche: „Status“ (Starten/Stoppen und was ankommt), „Adresse dieses PCs – auf PC 1
+eintragen“ (mit den Knöpfen „Kopieren“ und „Neu prüfen“), „Einstellungen“ (Passwort, Port, „<a href="#mb-kamera">Kameradrehung %</a>“, „Nur diese IP (PC 1)“, „Nur über
+NetBird annehmen (empfohlen)“, die beiden Schalter für die <a href="#mb-pc2">Eingaben auf PC 2</a> und „Beim Programmstart
+gleich starten“) und „Protokoll“. Wartet der Empfänger beim Start von selbst noch auf NetBird, steht im Status „Wartet
+auf NetBird“, und der Knopf heißt „Abbrechen“. Er startet, sobald NetBird da ist. Beide Programme
+haben oben rechts den Knopf für <a href="#mb-update">Updates</a>.</p>
+
+<h2 id="mb-probleme">Probleme lösen <span class="tag t-mb">Multibox</span></h2>
+<p>Schau zuerst ins Protokoll und auf die beiden Statuszeilen (siehe <a href="#mb-meldungen">Meldungen</a>). Dort steht fast
+immer der Grund.</p>
+<table>
+  <tr><th>Problem</th><th>Lösung</th></tr>
+  <tr><td>PC 2 fehlt in der NetBird-Liste</td><td>NetBird auf beiden PCs verbunden? <kbd>↻</kbd> drücken, notfalls IP von Hand.</td></tr>
+  <tr><td>„PC 2 … ist nicht erreichbar“<br><small>Status: „verbinde … · PC 2 nicht erreichbar“</small></td><td>Multibox versucht es von selbst weiter, der Knopf heißt solange „Abbrechen“. Empfänger gestartet? Firewall auf PC 2 erlaubt? Lassen die NetBird-Regeln <b>TCP 47777</b> von PC 1 zu PC 2 durch?</td></tr>
+  <tr><td>„PC 2 hat das Passwort abgelehnt“<br><small>Status: „Passwort falsch“</small></td><td>Exakt dasselbe Passwort auf beiden PCs (Groß-/Kleinschreibung zählt). Auf PC 2 steht dazu „Falsches Passwort von …, abgelehnt.“</td></tr>
+  <tr><td>„PC 2 lässt diesen PC nicht zu“<br><small>Status: „auf PC 2 nicht erlaubt“</small></td><td>Auf PC 2 steht bei „Nur diese IP (PC 1)“ nicht die Adresse von PC 1. Im Protokoll von PC 2 steht „Verbindung von … abgelehnt (erlaubt ist nur …)“. Feld leeren oder berichtigen, dann „Stoppen“ und „Starten“.</td></tr>
+  <tr><td>„PC 2 hat eine ältere Version“ oder „PC 1 hat eine ältere Version von Multibox“</td><td>Die Verbindung geht noch, aber ohne die neuen Meldungen. Den genannten PC aktualisieren (siehe <a href="#mb-update">Updates</a>).</td></tr>
+  <tr><td>„Das Passwort ist zu lang“ / „Port muss eine Zahl von 1 bis 65535 sein“</td><td>Das Passwort darf höchstens 255 Zeichen haben. Der Port ist normalerweise 47777 und muss auf beiden PCs gleich sein.</td></tr>
+  <tr><td>Held 2 reagiert nicht</td><td>Auf PC 1 unter dem Status lesen, was PC 2 meldet. Auf PC 2 unter dem Status lesen, was PC 1 meldet. Beides steht unter
+      <a href="#mb-meldungen">Meldungen</a>. Steht überall „sendet“ und „Eingaben kommen an“, der Held steht aber trotzdem:
+      Hilft es, auf PC 2 den Schalter „Nur als Fensternachricht“ auszuschalten?</td></tr>
+  <tr><td>Maus wirkt auf PC 2 nicht</td><td>Schalter „Maus übertragen“ auf PC 1 an? Zeiger auf PC 1 über der Spielfläche? Das Spiel muss auf PC 2
+      vorne sein. Der Mauszeiger auf PC 2 bewegt sich dabei mit.</td></tr>
+  <tr><td>Helden laufen auseinander oder gegeneinander</td><td>Die Kameras schauen in verschiedene Richtungen. Beide PCs auf Version 1.6.2 oder neuer bringen, dann die Kameras angleichen: siehe <a href="#mb-kamera">Kamera drehen</a>.</td></tr>
+  <tr><td>Held läuft immer weiter</td><td>Das sollte nicht mehr vorkommen: PC 2 lässt alles los, sobald du die Taste loslässt, das Spiel auf PC 1 nicht mehr vorne ist oder die Verbindung abreißt. Passiert es doch, <kbd>Pos1</kbd> oder <kbd>Rollen</kbd> drücken – das lässt alle Tasten los.</td></tr>
+  <tr><td>PC 2: „PC 1 antwortet nicht mehr – Verbindung getrennt.“</td><td>Von PC 1 kam etwa 4 Sekunden lang nichts. Der Empfänger lässt alles los und wartet wieder auf PC 1. Multibox verbindet von selbst neu, sobald die Leitung wieder steht.</td></tr>
+  <tr><td>PC 2: „PC 1 hat sich neu verbunden. Die alte Verbindung wird ersetzt.“</td><td>Das ist in Ordnung. Es gilt immer die neueste Verbindung von PC 1.</td></tr>
+  <tr><td>PC 2: „NetBird wurde auf diesem PC nicht gefunden.“<br><small>oder Status „Wartet auf NetBird“</small></td><td>Der Schalter „Nur über NetBird annehmen“ ist an, aber NetBird läuft nicht. NetBird starten und „Neu prüfen“ klicken. Im Heimnetz ohne NetBird: den Schalter ausschalten.</td></tr>
+  <tr><td>„PC 2 antwortet wie eine ältere Version. Multibox schickt das Passwort nicht ungeschützt.“<br><small>Status: „PC 2 antwortet wie alte Version“</small></td><td>Unter dieser Adresse hat sich früher ein neuer Empfänger gemeldet, jetzt antwortet dort etwas anderes. Stimmt die Adresse von PC 2? Läuft dort der richtige Empfänger?</td></tr>
+  <tr><td>Die Anzeige im Spiel springt zwischen „AN“ und „AUS“ hin und her</td><td>Wahrscheinlich läuft Multibox auf PC 1 zweimal. Dann liegen zwei Anzeigen übereinander. Alle Multibox-Fenster schließen und Multibox einmal neu starten. Ab Version 1.6.9 lässt sich Multibox nur noch einmal starten.</td></tr>
+  <tr><td>„Multibox läuft auf diesem PC schon.“</td><td>Das offene Multibox-Fenster benutzen, vielleicht ist es minimiert. Ist keines zu sehen, im Task-Manager „Multibox“ beenden und neu starten.</td></tr>
+  <tr><td>„Die Verbindung wird immer wieder ersetzt. Läuft Multibox zweimal?“</td><td>Zwei Multibox-Fenster verbinden sich abwechselnd mit PC 2. Das zweite Fenster schließen.</td></tr>
+  <tr><td>„Das gespeicherte Passwort ist für diesen Windows-Benutzer nicht lesbar. Bitte neu eintragen.“</td><td>Das Programm läuft unter einem anderen Windows-Benutzer, oder die Einstellungsdatei wurde kopiert. Passwort neu eintragen. Gilt für beide Programme.</td></tr>
+  <tr><td>PC 2: „Spiel ist nicht mehr vorne – gehaltene Tasten wurden losgelassen.“</td><td>Das ist Absicht, damit keine Taste hängen bleibt. Auf PC 2 ins Spielfenster klicken, dann geht es weiter.</td></tr>
+  <tr><td>PC 2: „Klick ohne Mausposition von PC 1 – verworfen.“</td><td>PC 2 weiß noch nicht, wo der Zeiger steht. Auf PC 1 die Maus einmal über der Spielfläche bewegen.</td></tr>
+  <tr><td>PC 2: „Windows hat das Loslassen blockiert.“</td><td>Auf PC 2 ist gerade ein Fenster mit Administratorrechten vorne. Der Empfänger versucht es weiter, bis es klappt. Notfalls die genannte Taste auf PC 2 einmal drücken und loslassen.</td></tr>
+  <tr><td>PC 2: „Kein Spielfenster gefunden“</td><td>Das Spiel läuft auf PC 2 nicht. Spiel starten.</td></tr>
+  <tr><td>PC 2: „Spiel ließ sich nicht nach vorne holen“</td><td>Windows hat das verhindert. Der Empfänger verwirft die Eingaben so lange. Auf PC 2 einmal ins Spielfenster klicken.</td></tr>
+  <tr><td>PC 2: „Port 47777 ist schon belegt. Läuft der Empfänger schon?“</td><td>Der Empfänger läuft schon ein zweites Mal, oder ein anderes Programm benutzt den Port. Das zweite Fenster schließen oder auf beiden PCs denselben anderen Port eintragen.</td></tr>
+  <tr><td>PC 2: „Die Adresse hat sich geändert.“</td><td>NetBird wurde später gefunden oder ist weg. Einmal „Stoppen“ und wieder „Starten“, dann gilt die neue Adresse.</td></tr>
+  <tr><td>PC 2: „„Nur diese IP“ muss eine Adresse wie 192.168.178.20 sein oder leer bleiben.“</td><td>In dem Feld steht etwas anderes als eine Adresse. Berichtigen oder leeren.</td></tr>
+  <tr><td>Spiel läuft als Administrator<br><small>oben rechts rot, auch im Overlay</small></td><td>Im Protokoll von Multibox steht dann „Das Spiel läuft als Administrator, Multibox nicht.“
+      Im Empfänger steht „Windows hat eine Eingabe blockiert.“ Lösung: Programm schließen, Rechtsklick auf Multibox bzw.
+      den Empfänger, „Als Administrator ausführen“.</td></tr>
+  <tr><td>„Tasten kommen nicht an“<br><small>oben rechts rot, auch im Overlay</small></td><td>Multibox bekommt deine Tasten von Windows nicht. Es versucht zuerst selbst, das zu beheben. Steht danach im Protokoll „Tasten kommen weiter nicht bei Multibox an. Bitte Multibox beenden und neu starten.“, dann genau das tun.</td></tr>
+  <tr><td>Update: „nicht erreichbar“</td><td>Bei GitHub: Hat der PC Internet? Später noch einmal suchen. Bei einer eigenen
+      Adresse: Ist auf dem anderen PC die Freigabe eingeschaltet und das Programm offen? Stimmt die Adresse? Lassen
+      Firewall und NetBird-Regeln <b>TCP 47778</b> durch?</td></tr>
+  <tr><td>Update: „Prüfsumme stimmt nicht“</td><td>Kurz nach einer neuen Version liefert GitHub manchmal noch alte und neue
+      Dateien gemischt. Ein paar Minuten warten und noch einmal suchen.</td></tr>
+  <tr><td>Update: „Die Unterschrift des Updates fehlt oder ist ungültig.“</td><td>Das Paket stammt nicht vom Herausgeber oder ist unvollständig. Es wird nichts installiert. Bei GitHub ein paar Minuten warten und noch einmal suchen. Bei einer eigenen Adresse: Das Paket dort neu bauen.</td></tr>
+  <tr><td>Update: „… hat ihren Starttest nicht bestanden“</td><td>Die neue Programmdatei ließ sich nicht zur Probe starten. Die alte Version bleibt. Später noch einmal suchen. Hilft das nicht, das Setup neu herunterladen.</td></tr>
+  <tr><td>Update: „AutoPick konnte nicht erneuert werden“</td><td>Das Programm ist trotzdem aktualisiert. Meist ist das Spiel offen. Spiel schließen und im Update-Fenster noch einmal suchen.</td></tr>
+  <tr><td>Update: Schalter „freigeben“ ist grau</td><td>Auf diesem PC liegt kein Ordner <code>update</code> neben dem Programm.
+      Das ist normal. Den Ordner hat nur, wer die Programme selbst baut (siehe <a href="#mb-update">Updates</a>).</td></tr>
+  <tr><td>Overlay unsichtbar / Fenster lassen sich nicht anordnen</td><td>Exklusives Vollbild → auf Fenster- oder randlos umstellen.</td></tr>
+  <tr><td>Windows warnt beim Start</td><td>Normal bei nicht signierten Programmen: „Weitere Informationen“ → „Trotzdem ausführen“.</td></tr>
+</table>
+<p>Weist der Empfänger eine Verbindung ab, schreibt er das je Adresse höchstens alle 10 Sekunden ins Protokoll.</p>
+
+<h3 id="mb-meldungen">Meldungen: was die beiden PCs einander sagen</h3>
+<p>Beide Programme sagen einander jede Sekunde, wie es bei ihnen aussieht. So siehst du auf jedem PC, woran es beim
+anderen liegt.</p>
+<p><b>Auf PC 2: was PC 1 meldet.</b> Der Empfänger zeigt es unter dem Status.</p>
+<table>
+  <tr><th>Meldung von PC 1</th><th>Bedeutung</th></tr>
+  <tr><td>PC 1: sendet · N Tasten dort gedrückt</td><td>Alles in Ordnung. Die Zahl steigt, wenn auf PC 1 gespielt wird. Dahinter steht
+      „mit Maus“, wenn auf PC 1 „Maus übertragen“ an ist.</td></tr>
+  <tr><td>PC 1: Weiterleitung ist aus</td><td>Auf PC 1 die Weiterleitung einschalten (Standard: <kbd>Rollen</kbd>, bei Spiel vorne).</td></tr>
+  <tr><td>PC 1: Ziel ist gerade nicht dieser PC<br><small>ältere Versionen: „Ziel ist nicht PC 2“</small></td><td>Auf PC 1 das Ziel auf „Alle“ oder auf diesen PC stellen.</td></tr>
+  <tr><td>PC 1: Spiel dort nicht vorne</td><td>Auf PC 1 ins Spielfenster klicken. Multibox leitet nur weiter, wenn dort das Spiel vorne ist.</td></tr>
+  <tr><td>PC 1: Tasten kommen bei Multibox nicht an</td><td>Läuft das Spiel auf PC 1 als Administrator? Dann Multibox dort auch als
+      Administrator starten. Sonst Multibox dort beenden und neu starten.</td></tr>
+  <tr><td>PC 1: Tasten sind als künstlich markiert</td><td>Auf PC 1 verändert ein anderes Programm die Tasten (Umbelegen, Fernsteuerung).
+      Multibox leitet nur echte Tastendrücke weiter.</td></tr>
+  <tr><td>PC 1 meldet keinen Status</td><td>Auf PC 1 läuft eine ältere Version von Multibox. Dort aktualisieren.</td></tr>
+</table>
+<p><b>Auf PC 1: was PC 2 meldet.</b> Multibox zeigt es in der Zeile unter dem Status, dahinter „· N Tasten empfangen“.
+Ändert sich die Meldung, steht sie auch im Protokoll.</p>
+<table>
+  <tr><th>Meldung von PC 2</th><th>Bedeutung</th></tr>
+  <tr><td>PC 2: Eingaben kommen an</td><td>Alles in Ordnung. Das Spiel auf PC 2 ist vorne und bekommt die Eingaben.</td></tr>
+  <tr><td>PC 2: dort läuft kein Spiel</td><td>Auf PC 2 das Spiel starten.</td></tr>
+  <tr><td>PC 2: Spiel dort nicht vorne</td><td>Auf PC 2 liegt ein anderes Fenster vor dem Spiel, und „Spiel nach vorne holen“ ist aus oder
+      hat nicht geklappt. Auf PC 2 einmal ins Spielfenster klicken.</td></tr>
+  <tr><td>PC 2: Windows blockiert die Eingaben (Spiel als Administrator?)</td><td>Auf PC 2 läuft das Spiel als Administrator. Den Empfänger dort
+      auch als Administrator starten.</td></tr>
+  <tr><td>PC 2: Eingaben gehen als Fensternachricht ans Spiel</td><td>Kein Fehler: Auf PC 2 ist der Schalter „Nur als Fensternachricht“ an.
+      Zum Drehen der Kamera muss das Spiel dort vorne sein.</td></tr>
+
+  <tr><td>PC 2: warte auf Status …</td><td>Gleich nach dem Verbinden, für wenige Sekunden.</td></tr>
+  <tr><td>PC 2 meldet keinen Status (ältere Version?)</td><td>Auf PC 2 läuft ein älterer Empfänger. Dort aktualisieren.</td></tr>
+  <tr><td>PC 2: keine Verbindung</td><td>Es besteht gerade keine Verbindung zu PC 2.</td></tr>
+</table>
+<p><b>Die Statuszeile von Multibox</b> neben „Verbinden“ oder „Trennen“:</p>
+<table>
+  <tr><th>Status</th><th>Bedeutung</th></tr>
+  <tr><td>nicht verbunden</td><td>Du hast noch nicht auf „Verbinden“ geklickt.</td></tr>
+  <tr><td>verbinde … · und ein Grund</td><td>Multibox versucht es von selbst weiter. Der Grund ist „Passwort falsch“, „auf PC 2 nicht
+      erlaubt“, „PC 2 lehnt ab“, „PC 2 antwortet wie alte Version“, „PC 2 nicht erreichbar“ oder „Verbindung verloren“.</td></tr>
+  <tr><td>verbunden · N Eingaben gesendet</td><td>Grün: Es wird gesendet.</td></tr>
+  <tr><td>verbunden · und ein Grund</td><td>Gelb: Verbunden, aber es wird gerade nichts gesendet. Der Grund ist derselbe, den PC 2 als
+      Meldung von PC 1 zeigt. Auf PC 1 heißt es „Spiel hier nicht vorne“ und „Tasten gelten als künstlich“.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="ap-was">Was AutoPick macht <span class="tag t-ap">AutoPick</span></h2>
+<p>AutoPick ist ein <b>Addon im Spiel</b> und seit Version 5 ein <b>Berater</b>. Diese Anleitung beschreibt Version 12. Sobald beim Level-up oder in einer Truhe
+Karten erscheinen, sucht es die Karte heraus, die am besten zum Build deiner Klasse passt, und <b>markiert sie</b>. Du
+bestätigst mit einer Taste. Es erkennt die Klasse deines Helden selbst und nimmt das passende Profil.</p>
+<div class="note" id="ap-stand"><b>Stand der Prüfung:</b> Mit Version 5 im Spiel bestätigt ist: Die Markierung erscheint auf der
+Karte, und <kbd>Enter</kbd> nimmt die markierte Karte. <kbd>Y</kbd> hat mit Version 9 im Spiel eine Zauberkarte genommen. Der Rest
+von Version 12 ist bisher nur außerhalb des Spiels mit nachgestellten Karten getestet. Im Spiel noch nicht geprüft
+sind: Y bei Schmuck und beim Würfeln, der rote Hinweis <a href="#ap-tot">Mitspieler tot</a>, die Schmuckbewertung, die Empfehlungen zum Würfeln, Überspringen und Verbannen, die Anzeige der
+Taste je nach Lage des Auswahlrahmens, die Lage der Markierung auf der Karte und das Einstellfenster. Beobachte die
+ersten Läufe. Im Zweifel gilt die <b>Zahl auf der Markierung</b>.</div>
+<div class="warn" id="ap-sperre"><b>Warum wählt AutoPick nicht mehr selbst?</b> Das Spiel nimmt eine Kartenwahl nur von einer echten Eingabe an:
+Taste, Klick, Gamepad oder Touch. Schickt ein Addon die Wahl, verwirft das Spiel sie. Das ist vom Spiel so gewollt, und
+AutoPick umgeht das nicht. Deshalb hat AutoPick bis Version 4 nie wirklich eine Karte genommen, auch wenn es im Chat
+so aussah.</div>
+<p>Auch mit Y nimmt AutoPick nichts von selbst: Die Karte wird nur in dem Moment genommen, in dem du
+selbst die Taste drückst, ein Druck je Auswahl. Der Druck geht den Weg der Zahl oder von R, mit allen Prüfungen des Spiels.</p>
+<p>So läuft es jetzt ab:</p>
+<ol>
+  <li>Die Karten erscheinen. Nach einer halben Sekunde zeigt AutoPick seine Empfehlung.</li>
+  <li>Die empfohlene Karte bekommt einen <b>grünen Rahmen</b> und eine Beschriftung mit der Taste und einem kurzen Grund,
+      zum Beispiel „AutoPick: Taste 2 oder Y · Kernzauber“. Im Chat steht dieselbe Empfehlung mit dem ausführlichen Grund.</li>
+  <li>AutoPick stellt den Auswahlrahmen des Spiels auf diese Karte. Dann nimmt <kbd>Y</kbd> oder <kbd>Enter</kbd> sie.
+      Enter und Y sind im Spiel bestätigt, Y bisher nur bei Zauberkarten.</li>
+  <li>Du drückst die Taste. Danach kommt die nächste Auswahl oder das Spiel geht weiter.</li>
+</ol>
+<table>
+  <tr><th>AutoPick empfiehlt</th><th>Text auf der Markierung</th><th>Deine Taste</th></tr>
+  <tr><td>Karte nehmen</td><td>„AutoPick: Taste 2 oder Y · Kernzauber“</td><td><kbd>Y</kbd>, <kbd>Enter</kbd> oder die Zahl (<kbd>1</kbd> bis <kbd>4</kbd>)</td></tr>
+  <tr><td>Karte verbannen</td><td>„AutoPick: verbannen mit B“</td><td><kbd>B</kbd></td></tr>
+  <tr><td>Kostenlos neu würfeln</td><td>„AutoPick: neu würfeln mit Y oder R“</td><td><kbd>Y</kbd> oder <kbd>R</kbd></td></tr>
+  <tr><td>Für Gold neu würfeln</td><td>„AutoPick: für 40 Gold neu würfeln mit Y oder R“</td><td><kbd>Y</kbd> oder <kbd>R</kbd></td></tr>
+  <tr><td>Überspringen</td><td>„AutoPick: überspringen mit X“</td><td><kbd>X</kbd></td></tr>
+</table>
+<p><b>Der kurze Grund</b> hinten auf der Markierung ist „Kernzauber“, „neu“, „Aufwertung“, „Wunschliste“, „dein Wunsch“ oder
+bei Schmuck der Wert, zum Beispiel „Wert 18“. Passt er nicht mehr auf die Karte, fehlt er.</p>
+<h3 id="ap-taste">Bestätigen mit Y</h3>
+<p><kbd>Y</kbd> tut, was AutoPick gerade empfiehlt: die Karte nehmen oder neu würfeln, auch für Gold. Y nimmt immer genau die markierte
+Karte, auch wenn die Maus gerade über einer anderen steht. <kbd>Enter</kbd>, die Zahl und <kbd>R</kbd> gehen immer. Umschalt und Strg
+gibt es nicht mehr, weil das Spiel sie selbst benutzt. <kbd>Alt</kbd> (Version 8) gibt es nicht mehr, weil es im Spiel nicht ankam.</p>
+<table>
+  <tr><th>Text auf der Markierung</th><th>Bedeutung</th></tr>
+  <tr><td>„AutoPick: Taste 2 oder Y · Kernzauber“</td><td>Y nimmt diese Karte, auch bei Schmuck.</td></tr>
+  <tr><td>„AutoPick: neu würfeln mit Y oder R“</td><td>Y würfelt neu.</td></tr>
+  <tr><td>„AutoPick: Taste 2 oder Enter · Kernzauber“</td><td>Y ist abgeschaltet, oder das Spiel hat es bei dieser Auswahl dreimal nicht angenommen.</td></tr>
+  <tr><td>„AutoPick: Taste 2 · Kernzauber“</td><td>Y ist abgeschaltet, und der Rahmen liegt auf einer anderen Karte. Drück die Zahl.</td></tr>
+</table>
+<ul>
+  <li><b>Schutz gegen Versehen:</b> Hältst du die Taste schon, wenn die Auswahl erscheint, nimmst du nichts. Erst loslassen,
+      dann neu drücken. Die Taste zählt erst knapp eine Sekunde nach dem Erscheinen der Auswahl. Halten zählt nur einmal.</li>
+  <li><b>Einmal kurz drücken.</b> Y zählt erst knapp eine Sekunde nach dem Erscheinen der Karten. Halten zählt nicht.</li>
+  <li><b>Tasche:</b> Sind keine Karten offen, öffnet <kbd>Y</kbd> im Spiel die Tasche. Das ist die normale Belegung des Spiels.</li>
+  <li><b>Überspringen und Verbannen:</b> Dort tut Y nichts. Es bleibt bei <kbd>X</kbd> und <kbd>B</kbd>. Die Rückfrage
+      „Amulett ersetzen“ beantwortest du mit <kbd>Enter</kbd> oder <kbd>Esc</kbd>.</li>
+  <li><b>Rahmen verschoben:</b> Fährst du mit der Maus über eine andere Karte oder drückst eine Pfeiltaste, wandert der Rahmen
+      des Spiels dorthin. Enter nimmt dann die andere Karte. Y und die Zahl nehmen weiter die markierte.
+      Beim Verbannen steht dann „AutoPick: verbannen (Maus drauf, B)“.</li>
+  <li><b>Einstellen:</b> Im Fenster die Zeile „Bestätigen mit“, der Knopf wechselt zwischen „Y“ und „nur Enter und Zahl“.
+      Im Chat: <code>/ap taste y</code> oder <code>/ap taste enter</code>.</li>
+  <li><b>Rahmen nicht anfassen:</b> Mit dem Schalter „Rahmen auf die Empfehlung stellen“ aus (<code>/ap rahmen aus</code>) lässt
+      AutoPick den Rahmen des Spiels in Ruhe. Du drückst dann Y oder die Zahl.</li>
+</ul>
+<p>Einmal je Sitzung erinnert AutoPick im Chat daran: „Enter nimmt die Karte, die das Spiel gerade umrahmt. Maus und
+Pfeiltasten verschieben den Rahmen. Die Zahl nimmt immer genau diese Karte.“ und „Y nimmt immer die empfohlene Karte, egal wo die Maus steht, und würfelt, wenn AutoPick das empfiehlt. Einmal kurz drücken. Ohne offene Karten öffnet Y die Tasche.“</p>
+<p>Kommt ein Druck auf Y nicht an, bittet AutoPick im Chat um einen neuen. Das passiert leicht, wenn gleichzeitig eine Lauftaste
+gedrückt ist. Nach drei Fehlversuchen zeigt es für diese Auswahl wieder „oder Enter“
+(siehe <a href="#ap-probleme">Probleme lösen</a>).</p>
+<p>Beim Würfeln und Überspringen steht der Hinweis über den Karten, und der passende Knopf des Spiels bekommt einen Rahmen.
+Du musst der Empfehlung nie folgen: Jede andere Karte nimmst du wie gewohnt mit ihrer Zahl oder per Klick.</p>
+<div class="note"><b>Zusammen mit Multibox:</b> Ist die Weiterleitung an, geht jede Taste an beide PCs. <kbd>Y</kbd>
+und <kbd>Enter</kbd> nehmen dann auf jedem PC die Karte, die dort markiert ist (Y würfelt dort, wo Würfeln empfohlen ist). Eine Zahl nimmt auf beiden PCs die Karte mit dieser Nummer,
+auch wenn AutoPick auf PC 2 eine andere empfiehlt. <kbd>R</kbd>, <kbd>B</kbd> und <kbd>X</kbd> wirken ebenfalls auf
+beiden PCs. Zeigen die PCs verschiedene Empfehlungen, schalte die Weiterleitung kurz aus und bestätige auf jedem PC einzeln.
+Leg keinen Multibox-Hotkey auf Y, sonst kommt die Taste im Spiel nicht an.</div>
+<p>Was AutoPick bei der Empfehlung beachtet:</p>
+<ul>
+  <li><b>Zauberkarten</b> (Level-up): nach der Prioritätenliste der Klasse. Die Aufwertung eines Zaubers, den du schon hast,
+      passt dabei immer. Dadurch rät AutoPick seltener zum Würfeln.</li>
+  <li><b>Verbannen</b>: Ist eine Karte dabei, die der Build nicht will, empfiehlt es das Verbannen – solange du
+      Banish-Ladungen hast.</li>
+  <li><b>Neu würfeln</b>: Ist nichts Passendes dabei, empfiehlt es einen neuen Wurf. Reihenfolge und Grenzen stehen
+      unter <a href="#ap-gold">Würfeln für Gold</a>.</li>
+  <li><b>Überspringen</b> (abschaltbar, anfangs aus): Ist nichts Passendes dabei, empfiehlt es, lieber das Gold zu nehmen.</li>
+  <li><b>Plätze freihalten</b>: Kernzauber sind die wichtigsten Zauber des Builds (Priorität ab 80), alle anderen sind
+      Nebenzauber. Ein Nebenzauber bekommt keinen Zauberplatz, den ein noch fehlender Kernzauber braucht.</li>
+  <li><b>Schmuckkarten</b> (Truhen): Es liest aus dem Kartentext, wie viel <b>Schaden</b> und wie viel <b>Schutz</b> eine
+      Karte bringt, und empfiehlt die mit den meisten Punkten. Mehr dazu unter <a href="#ap-schmuck">Schmuck bewerten</a>.</li>
+  <li><b>Eigene Regeln per Chatbefehl</b>: Prioritäten, Verbannen-Liste, Rang-Limits und Schmuckwünsche änderst du im Spiel – ohne Datei.</li>
+</ul>
+<p>AutoPick läuft getrennt von Multibox – du kannst es auch ganz allein mit einem Helden nutzen.</p>
+
+<h2 id="ap-install">Installation von Hand <span class="tag t-ap">AutoPick</span></h2>
+<p>Nur nötig, wenn du das <a href="#setup">Setup</a> nicht benutzt.</p>
+<ol>
+  <li>Spiel beenden.</li>
+  <li>Den Ordner <code>AZSAutoPick</code> aus dem Download-Projekt auf GitHub holen (<a href="https://github.com/Badeschlappen/multibox-updates">github.com/Badeschlappen/multibox-updates</a>,
+      dort auf „Code“ und „Download ZIP“ klicken, die ZIP-Datei entpacken) und kopieren nach:
+      <pre><code>%LOCALAPPDATA%\Programs\Azeroth Survivors\Interface\AddOns\</code></pre>
+      Diese Zeile kannst du direkt in die Adresszeile des Explorers einfügen. Danach muss es
+      <code>…\AddOns\AZSAutoPick\AutoPick.lua</code> und <code>…\AddOns\AZSAutoPick\AZSAutoPick.toc</code> geben.</li>
+  <li>Spiel starten. Falls es eine AddOn-Liste gibt: <b>AZS AutoPick</b> muss angehakt sein.</li>
+  <li>Im Spiel <code>/ap status</code> eingeben.</li>
+</ol>
+<p>Bei zwei PCs auf <b>beiden</b> installieren – jeder Held bekommt dann seine eigene Empfehlung.</p>
+
+<h2 id="ap-fenster">Einstellfenster <span class="tag t-ap">AutoPick</span></h2>
+<p><code>/ap</code> öffnet ein Fenster, in dem du alles per Klick einstellst. Noch einmal <code>/ap</code>,
+<kbd>Esc</kbd>, das „X“ oben rechts oder „Schließen“ macht es wieder zu. Mit gedrückter linker Maustaste auf einer
+freien Stelle lässt es sich verschieben.</p>
+<table>
+  <tr><th>Bereich</th><th>Was du dort machst</th></tr>
+  <tr><td><b>Schalter</b></td><td>„AutoPick an“, „Rahmen auf die Empfehlung stellen“, „Verbannen empfehlen“, „Kostenlos würfeln empfehlen“, „Würfeln für Gold empfehlen“, „Überspringen empfehlen“, „Plätze für Kernzauber freihalten“, „Meldungen im Chat“.</td></tr>
+  <tr><td><b>Zahlen darunter</b></td><td>Jeweils mit <kbd>-</kbd> und <kbd>+</kbd>: <b>Anzeige nach</b> (so lange wartet AutoPick, bis die Empfehlung erscheint), <b>Gold behalten</b> und <b>Gold-Würfe je Hand</b> (die beiden Grenzen für das <a href="#ap-gold">Würfeln für Gold</a>).</td></tr>
+  <tr><td><b>Bestätigen mit</b></td><td>Der Knopf daneben legt fest, welche Taste die Empfehlung annimmt: „Y“ oder „nur Enter und Zahl“ (siehe <a href="#ap-taste">Bestätigen mit Y</a>).</td></tr>
+  <tr><td><b>Schmuck nach</b></td><td>Der Knopf daneben stellt den Fokus für Schmuck um: „Schaden und Schutz“, „Schaden“ oder „Schutz“. Jeder Klick schaltet weiter.</td></tr>
+  <tr><td><b>Zauber</b></td><td>Alle Zauber deiner Klasse nach Priorität. <kbd>-</kbd> und <kbd>+</kbd> ändern die Priorität in 5er-Schritten, „verbannen“ setzt den Zauber auf die Verbannen-Liste oder nimmt ihn wieder herunter. Steht ein Zauber auf der Verbannen-Liste, heißt sein Knopf „verbannt“. Mit dem Mausrad blätterst du. Unten trägst du einen neuen Zauber ein und klickst „Zauber hinzufügen (Prio 50)“. Der Name geht deutsch oder englisch.</td></tr>
+  <tr><td><b>Schmuck</b></td><td>Zeigt deine eigenen Wünsche und die Wunschliste des Profils. Einen Teil des Namens eintragen und „Wunsch hinzufügen“ klicken. „Letzten entfernen“ löscht deinen zuletzt eingetragenen Wunsch.</td></tr>
+  <tr><td><b>Unten</b></td><td>„Eigene Regeln dieser Klasse löschen“ stellt das Profil wieder her.</td></tr>
+</table>
+<p>Ein <code>*</code> hinter einem Zauber heißt: von dir geändert. Rot geschriebene Zauber stehen auf der Verbannen-Liste.
+Alles wirkt sofort und wird gespeichert. Sind gerade Karten offen, bewertet AutoPick sie nach jeder Änderung neu.
+Rang-Limits stellst du weiter per Befehl ein (<code>/ap max …</code>).</p>
+<div class="note">Lässt sich das Fenster im Spiel nicht aufbauen, steht der Grund im Chat, und die Befehle unten
+funktionieren trotzdem (siehe <a href="#ap-stand">Stand der Prüfung</a>).</div>
+
+<h2 id="ap-befehle">Befehle im Chat <span class="tag t-ap">AutoPick</span></h2>
+<p>Alle Befehle beginnen mit <code>/ap</code>. Die lange Form <code>/autopick</code> geht genauso. Alle Einstellungen
+werden gespeichert.</p>
+<table>
+  <tr><th>Befehl</th><th>Wirkung</th></tr>
+  <tr><td><code>/ap</code></td><td>Einstellfenster öffnen oder schließen (auch <code>/ap fenster</code>)</td></tr>
+  <tr><td><code>/ap an</code> · <code>/ap aus</code></td><td>AutoPick ein- oder ausschalten</td></tr>
+  <tr><td><code>/ap status</code></td><td>Zeigt die Version, das Profil und alle Schalter. Die erste Zeile beginnt mit „Version 12 | …“. Darunter stehen auch „rahmen an“ und „bestätigen mit: …“.</td></tr>
+  <tr><td><code>/ap liste</code></td><td>Zeigt die geltenden Prioritäten, die Verbannen-Liste und die Schmuckwünsche. Ein <code>*</code> markiert deine Änderungen.</td></tr>
+  <tr><td><code>/ap stats</code></td><td>Was AutoPick in diesem Lauf empfohlen hat (Karten, Verbannen, Würfeln, Überspringen) und was davon erkennbar befolgt wurde, samt dem Gold fürs Würfeln</td></tr>
+  <tr><td><code>/ap werte</code></td><td>Zeigt bei offener Schmuckauswahl, wie AutoPick jede Karte gelesen hat (Punkte für Schaden, Schutz und Sonstiges). Darunter steht die Liste der Schmucktexte, die AutoPick nicht verstanden hat.</td></tr>
+  <tr><td><code>/ap werte leeren</code></td><td>Leert die Liste der nicht verstandenen Schmucktexte</td></tr>
+  <tr><td><code>/ap hilfe</code></td><td>Alle Befehle im Chat</td></tr>
+</table>
+
+<h3 id="ap-schalter">Schalter</h3>
+<p>Jeweils mit <code>an</code> oder <code>aus</code>, z. B. <code>/ap skip an</code>. Ohne Zusatz wird umgeschaltet.</p>
+<table>
+  <tr><th>Befehl</th><th>Start</th><th>Wirkung</th></tr>
+  <tr><td><code>/ap rahmen</code></td><td>an</td><td>AutoPick stellt den Auswahlrahmen des Spiels auf die empfohlene Karte, damit <kbd>Y</kbd> oder <kbd>Enter</kbd> sie nimmt und <kbd>B</kbd> sie verbannt. Aus: Es markiert nur, und du drückst Y oder die Zahl. Der alte Name <code>/ap enter</code> geht weiter.</td></tr>
+  <tr><td><code>/ap taste y</code></td><td>y</td><td>Welche Taste die Empfehlung annimmt: <code>y</code> oder <code>enter</code> (nur Enter und Zahl). Enter, die Zahl und R gehen immer.</td></tr>
+  <tr><td><code>/ap verbannen</code></td><td>an</td><td>Verbannen empfehlen, wenn eine Karte von der Verbannen-Liste dabei ist</td></tr>
+  <tr><td><code>/ap würfeln</code></td><td>an</td><td>Kostenloses Würfeln empfehlen, wenn nichts Passendes dabei ist. Gilt für Zauber und Schmuck. Auch <code>wuerfeln</code>.</td></tr>
+  <tr><td><code>/ap goldwürfeln</code></td><td>an</td><td>Würfeln für Gold empfehlen, wenn nichts Passendes dabei ist und kein kostenloser Wurf mehr da ist. Auch <code>goldwuerfeln</code>.</td></tr>
+  <tr><td><code>/ap goldmax 1</code></td><td>1</td><td>So viele bezahlte Würfe empfiehlt es höchstens je Kartenauswahl (1 bis 5)</td></tr>
+  <tr><td><code>/ap goldreserve 200</code></td><td>0</td><td>So viel Gold soll immer übrig bleiben. Würde ein Wurf die Reserve anbrechen, empfiehlt AutoPick ihn nicht.</td></tr>
+  <tr><td><code>/ap fokus schaden</code></td><td>beides</td><td>Worauf es bei Schmuck achtet: <code>schaden</code>, <code>schutz</code> oder <code>beides</code></td></tr>
+  <tr><td><code>/ap skip</code></td><td>aus</td><td>Überspringen (gibt Gold) empfehlen, wenn nichts Passendes dabei ist und kein Wurf mehr empfohlen wird</td></tr>
+  <tr><td><code>/ap plätze</code></td><td>an</td><td>Zauberplätze für fehlende Kernzauber freihalten. Auch <code>plaetze</code>.</td></tr>
+  <tr><td><code>/ap chat</code></td><td>an</td><td>Jede Empfehlung im Chat melden. Aus: Die Zeile kommt nur noch, wenn die Markierung auf der Karte nicht gesetzt werden konnte.</td></tr>
+  <tr><td><code>/ap wartezeit 1</code></td><td>0.5</td><td>Sekunden, bis die Empfehlung erscheint (0 bis 10). Im Fenster heißt das „Anzeige nach“.</td></tr>
+</table>
+<p>Den Schalter „Nur vorschlagen“ (<code>/ap vorschlag</code>) gibt es nicht mehr. AutoPick schlägt jetzt immer nur vor.</p>
+
+<h3 id="ap-regeln">Eigene Regeln</h3>
+<p>Gelten nur für die Klasse, mit der du gerade spielst, und gehen dem Profil vor. Zaubernamen gehen deutsch oder
+englisch. Kennt AutoPick den Namen nicht, antwortet es „Diesen Zauber gibt es für deine Klasse nicht: …“ und schlägt
+passende Namen vor.</p>
+<table>
+  <tr><th>Befehl</th><th>Wirkung</th></tr>
+  <tr><td><code>/ap prio living bomb 90</code></td><td>Priorität setzen: 100 = am wichtigsten, ab 80 gilt der Zauber als Kernzauber, 0 = nie nehmen. <code>… weg</code> stellt den Profilwert wieder her.</td></tr>
+  <tr><td><code>/ap bann ice block</code></td><td>Zauber auf die Verbannen-Liste setzen. AutoPick empfiehlt dann, ihn zu verbannen. <code>/ap bann ice block weg</code> nimmt ihn von der Liste.</td></tr>
+  <tr><td><code>/ap max blade flurry 1</code></td><td>Nur bis zu diesem Rang aufwerten. <code>0</code> = kein Limit, <code>weg</code> = wie im Profil.</td></tr>
+  <tr><td><code>/ap schmuck schwarzfaust</code></td><td>Eigener Schmuckwunsch, kommt vor die Wunschliste des Profils. Ein Teil des Namens reicht, deutsch oder englisch. <code>/ap schmuck weg schwarzfaust</code> entfernt ihn.</td></tr>
+  <tr><td><code>/ap reset</code></td><td>Löscht alle eigenen Regeln dieser Klasse</td></tr>
+</table>
+<p>Zaubernamen kannst du mit Leerzeichen schreiben (<code>dragon's breath</code>) oder so, wie sie in <code>/ap liste</code> stehen (<code>dragons_breath</code>).</p>
+
+<p>So sieht es im Chat aus:</p>
+<div class="chat">
+  <span class="ap">AutoPick:</span> Version 12 | an | Profil: Fire Mage (myyst)<br>
+  <span class="ap">AutoPick:</span> Karte 2 (Pyroschlag) – Y, Enter oder 2 drücken (neu, Prio 100)<br>
+  <span class="ap">AutoPick:</span> Karte 1 (Frostblitz) – Y, Enter oder 1 drücken (Aufwertung, nicht in der Liste) · 2 Stufenaufstiege sind noch gespeichert<br>
+  <span class="ap">AutoPick:</span> Karte 3 (Eisblock) verbannen – B drücken (Verbannen-Liste)<br>
+  <span class="ap">AutoPick:</span> neu würfeln – Y oder R drücken (nichts Passendes dabei, noch 1 frei)<br>
+  <span class="ap">AutoPick:</span> für 40 Gold neu würfeln – Y oder R drücken (nichts Passendes dabei)<br>
+  <span class="ap">AutoPick:</span> überspringen – X drücken (nichts Passendes dabei, +25 Gold)<br>
+  <span class="ap">AutoPick:</span> Karte 1 (Ring der Zauberkraft) – Y, Enter oder 1 drücken (Wert 12: Schaden 12, Schutz 0)
+</div>
+<div class="note">Je Kartenauswahl kommt eine Zeile. Die Zeilen sind Beispiele. Der genaue Wortlaut des Grundes und die
+Zahlen können im Spiel etwas anders aussehen. Der Zusatz „Stufenaufstiege sind noch gespeichert“ erscheint, wenn im
+Spiel noch weitere Kartenauswahlen warten. Das hilft bei der Frage, ob sich ein bezahlter Wurf lohnt.</div>
+
+<h2 id="ap-entscheidung">So entscheidet AutoPick <span class="tag t-ap">AutoPick</span></h2>
+<ol>
+  <li><b>Verbannen zuerst:</b> Ist eine Karte aus der Verbannen-Liste dabei und du hast Banish-Ladungen, empfiehlt
+      AutoPick, sie zu verbannen. Drückst du <kbd>B</kbd>, teilt das Spiel neu aus, und AutoPick bewertet die neue Kartenauswahl.</li>
+  <li><b>Punkte für jede Karte:</b> Jeder Zauber hat einen Wert (100 = wichtigster). Ab 80 ist er ein Kernzauber.
+      Startzauber und brauchbare Füller haben einen niedrigen Wert (25 bis 40). Sie werden genommen, wenn nichts
+      Besseres da ist. Neue Zauber, die nicht in der Liste stehen, bekommen 0 und gelten als unpassend.</li>
+  <li><b>Aufwertung passt immer:</b> Eine Karte, die einen Zauber stärker macht, den du schon hast, gilt als passend, auch
+      wenn der Zauber nicht in der Liste steht. Ausnahmen: Er steht auf der Verbannen-Liste, du hast ihn selbst auf 0
+      gesetzt, oder das Rang-Limit ist erreicht.</li>
+  <li><b>Hochleveln vor Neuem:</b> Ein Zauber aus der Liste, den du schon hast, bekommt einen kleinen Bonus. So wachsen
+      deine Kernzauber, statt dass die Plätze mit Nebenzaubern voll werden.</li>
+  <li><b>Rang-Limit:</b> Manche Zauber empfiehlt es nur bis zu einem Rang (z. B. Blade Flurry beim Rogue: nur Rang 1).</li>
+  <li><b>Plätze freihalten:</b> Ein neuer Nebenzauber wird zurückgestellt, wenn die freien Zauberplätze gerade noch für die
+      fehlenden Kernzauber (Priorität ab 80) reichen. Beispiel Mage: Sind noch 3 Plätze frei und Pyroblast, Fireball und
+      Ice Barrier fehlen, bekommt Living Bomb keinen Platz.</li>
+  <li><b>Gleichstand:</b> Die seltenere Karte gewinnt.</li>
+  <li><b>Nichts Passendes dabei:</b> Dann empfiehlt es Würfeln oder Überspringen. Die Reihenfolge steht unter
+      <a href="#ap-gold">Würfeln für Gold</a>. Geht nichts davon, empfiehlt es das kleinste Übel in dieser Reihenfolge: Karte, die
+      keinen Zauberplatz braucht → Aufwertung über dem Rang-Limit → zurückgestellter Nebenzauber → fremder neuer Zauber →
+      Zauber von der Verbannen-Liste.</li>
+  <li><b>Schmuck:</b> Eigene Wünsche zuerst, danach zählen der Wert der Karte und ihr Platz auf der Wunschliste. Wie das geht,
+      steht unter <a href="#ap-schmuck">Schmuck bewerten</a>.</li>
+</ol>
+<p>Nach dem Erscheinen der Karten wartet AutoPick die eingestellte Zeit (anfangs <b>0,5 Sekunden</b>) und zeigt dann die
+Empfehlung. Etwa anderthalb Sekunden lang stellt es den Auswahlrahmen des Spiels auf die empfohlene Karte, danach lässt es
+ihn in Ruhe, damit es nicht gegen deine Maus arbeitet. Die Markierung bleibt, bis du etwas gedrückt hast. Ob die
+Bestätigungstaste darauf steht, richtet sich danach, wo der Rahmen gerade liegt. Kommt eine
+neue Kartenauswahl, zum Beispiel nach dem Würfeln, räumt AutoPick die alte Markierung weg und bewertet neu.</p>
+
+<h2 id="ap-schmuck">Schmuck bewerten <span class="tag t-ap">AutoPick</span></h2>
+<p>Bei Schmuckkarten liest AutoPick den Text der Karte und vergibt Punkte. Die Karte mit den meisten Punkten wird empfohlen.
+AutoPick kennt dafür den Wortlaut der Karten auf Deutsch und auf Englisch.</p>
+<table>
+  <tr><th>Gruppe</th><th>Was dazu zählt</th><th>Gewicht</th></tr>
+  <tr><td><b>Schaden</b></td><td>Schaden, Stärke, kritische Treffer, Tempo, Abklingzeit, zusätzliche Ziele, Fläche, Doppelschlag und Echo, Explosion, Sprung auf weitere Ziele</td><td>voll</td></tr>
+  <tr><td><b>Schutz</b></td><td>Schild und Absorption, Schadensverringerung, Gesundheit, Lebensraub, Regeneration, Zusatzleben, Rüstung, Dornen</td><td>voll</td></tr>
+  <tr><td><b>Sonstiges</b></td><td>Bewegungstempo, Gold, Erfahrung, Glück</td><td>nur wenig</td></tr>
+</table>
+<p><b>Fokus einstellen:</b> Am Anfang zählen Schaden und Schutz gleich viel. Willst du nur auf eines achten, stell den
+Fokus um. Im Fenster ist das der Knopf neben „Schmuck nach“, im Chat <code>/ap fokus schaden</code>,
+<code>/ap fokus schutz</code> oder <code>/ap fokus beides</code>. Die andere Gruppe zählt dann nur noch zu einem kleinen Teil.</p>
+<p><b>In dieser Reihenfolge wird entschieden:</b></p>
+<ol>
+  <li>Ein <b>eigener Schmuckwunsch</b> (<code>/ap schmuck …</code>) gewinnt immer.</li>
+  <li>Danach zählen zwei Dinge zusammen: der <b>Wert</b> der Karte für den gewählten Fokus und ihr Platz auf der
+      <b>Wunschliste des Profils</b>. Die Wunschliste ist eine Rangfolge: Platz 1 zählt am meisten, jeder Platz danach weniger.</li>
+  <li>Bei Gleichstand gewinnt die <b>seltenere</b> Karte.</li>
+</ol>
+<ul>
+  <li>Bei einer <b>Aufwertung</b> zählt nur der Zuwachs, also der Unterschied zwischen vorher und nachher.</li>
+  <li><b>Obergrenzen</b> werden beachtet. Hat ein Wert im Spiel eine Grenze, zählt nur, was noch hineinpasst. Beispiel:
+      Mehr als 2 Zusatzleben gibt es nicht.</li>
+  <li>Werte, die nur <b>zeitweise</b> gelten („gewährt … für einige Sekunden“), zählen zu etwa einem Drittel.</li>
+  <li>Ein <b>Amulett</b>, das dein getragenes ersetzen würde, empfiehlt AutoPick nur, wenn es auf deiner eigenen Wunschliste
+      oder auf der Wunschliste des Profils steht. Im Chat steht dann zusätzlich: „Das ersetzt dein Amulett. Das Spiel
+      fragt danach: Enter ersetzt, Esc behält.“ Diese Nachfrage beantwortest du selbst.</li>
+  <li><b>Effekte ohne einfache Zahl</b> (zum Beispiel Explosion oder Sprung auf weitere Ziele) schätzt AutoPick nur grob.</li>
+  <li>Erkennt AutoPick einen Kartentext <b>gar nicht</b>, empfiehlt es deswegen keinen neuen Wurf. Es empfiehlt dann nach
+      Wunschliste und Seltenheit.</li>
+</ul>
+<div class="tip"><b>Nachsehen, was AutoPick liest:</b> Gib bei offener Schmuckauswahl <code>/ap werte</code> ein. Im Chat steht
+dann für jede Karte, wie viele Punkte sie für Schaden, Schutz und Sonstiges bekommen hat. Die Auswahl bleibt offen, bis du
+eine Taste drückst. Du hast also Zeit zum Nachsehen.</div>
+<div class="tip"><b>Hilf mit, die Bewertung zu verbessern:</b> AutoPick merkt sich Schmucktexte, die es nicht verstanden hat
+(höchstens 40). <code>/ap werte</code> zeigt sie unter „Nicht erkannte Schmucktexte (N).“ Steht dort „Bisher hat AutoPick
+jeden Schmucktext verstanden.“, ist alles gut. Sonst hilft diese Liste dem, der AutoPick pflegt: Gib sie weiter.
+<code>/ap werte leeren</code> leert sie danach.</div>
+<div class="note">Die Bewertung ist noch nicht im Spiel geprüft (siehe <a href="#ap-stand">Stand der Prüfung</a>).
+Kontrolliere die ersten Truhen mit <code>/ap werte</code>. Passen die Punkte nicht zum Kartentext, hilft ein eigener Schmuckwunsch.</div>
+
+<h2 id="ap-gold">Würfeln für Gold <span class="tag t-ap">AutoPick</span></h2>
+<p>Ist bei einer Auswahl nichts Passendes dabei, empfiehlt AutoPick in dieser Reihenfolge:</p>
+<ol>
+  <li><b>Kostenlos würfeln</b>, solange du freie Würfe hast.</li>
+  <li><b>Für Gold würfeln</b>, wenn die Grenzen unten das erlauben.</li>
+  <li><b>Überspringen</b>, falls du das eingeschaltet hast.</li>
+  <li>Sonst die <b>beste Karte</b>, die da ist.</li>
+</ol>
+<p>Das gilt für Zauberkarten und für Schmuckkarten. Bei Schmuck heißt „nichts Passendes“: Keine Karte bringt etwas für
+deinen Fokus, zum Beispiel wenn nur Gold oder Bewegungstempo angeboten wird.</p>
+<div class="tip"><b>AutoPick gibt selbst kein Gold aus.</b> Es empfiehlt den Wurf nur. Bezahlt wird erst, wenn du
+<kbd>R</kbd> drückst. Auf der Markierung steht der Preis, zum Beispiel „AutoPick: für 40 Gold neu würfeln mit R“.</div>
+<p>Die Empfehlung „für Gold würfeln“ ist am Anfang <b>eingeschaltet</b> und hat zwei Grenzen:</p>
+<table>
+  <tr><th>Grenze</th><th>Start</th><th>Einstellen</th></tr>
+  <tr><td><b>Gold-Würfe je Hand</b></td><td>1</td><td>Höchstens so viele bezahlte Würfe empfiehlt es je Kartenauswahl. Im Fenster „Gold-Würfe je Hand“ oder <code>/ap goldmax 2</code> (1 bis 5).</td></tr>
+  <tr><td><b>Gold behalten</b></td><td>0</td><td>Würde ein Wurf diese Reserve anbrechen, empfiehlt es ihn nicht. Im Fenster „Gold behalten“ oder <code>/ap goldreserve 200</code>.</td></tr>
+</table>
+<ul>
+  <li>Der Preis für einen Wurf steigt im Spiel im Lauf der Runde. AutoPick empfiehlt den Wurf nur, wenn dein Gold dafür
+      reicht und die Reserve danach noch da ist.</li>
+  <li>Ob du bezahlt hast, erkennt AutoPick daran, dass die nächste Kartenauswahl mit weniger Gold kommt. Das zählt dann als ein
+      bezahlter Wurf für diese Auswahl.</li>
+  <li><b>Ausschalten:</b> im Fenster den Schalter „Würfeln für Gold empfehlen“ ausmachen oder <code>/ap goldwürfeln aus</code>.</li>
+  <li><code>/ap stats</code> zeigt, wie viel Gold das Würfeln in diesem Lauf gekostet hat.</li>
+</ul>
+<div class="tip">Sparst du Gold für Truhen, stell eine Reserve ein, zum Beispiel <code>/ap goldreserve 300</code>. Dann empfiehlt
+AutoPick das Würfeln nur mit dem Gold, das darüber liegt.</div>
+
+<!-- ============================================================ -->
+<h2 id="ap-profile">Alle Klassenprofile <span class="tag t-ap">AutoPick</span></h2>
+<p><span class="badge g">Guide</span> = nach einem Build-Guide aus dem Discord,
+<span class="badge e">Schätzung</span> = vorläufige Prioritäten nach Zaubernamen (Flächenschaden + Heilung/Schutz).
+Schätzungen werden ersetzt, sobald es einen Guide gibt.</p>
+<p>Die Tabelle zeigt die wichtigen Zauber. Dazu haben die Profile Startzauber und brauchbare Füller mit niedriger
+Priorität (25 bis 40). Diese Werte sind geschätzt. Alles zusammen zeigt <code>/ap liste</code>.</p>
+<table>
+  <tr><th>Klasse</th><th>Zauber (wichtigster zuerst)</th><th>Verbannen</th><th>Schmuck</th></tr>
+  <tr><td><b>Mage</b><br><span class="badge g">Guide · myyst</span></td>
+      <td>Pyroblast → Fireball → Ice Barrier → Living Bomb → Flamestrike → Blast Wave → Dragon's Breath → Fire Blast → Frostfire Bolt</td>
+      <td>Ice Block, Icy Veins</td>
+      <td>Mark of the Chosen, Master Dragonslayer's Ring, Onyxia Tooth Pendant, Blackhand's Breadth, Band of Accuria <small>(wann welcher: siehe unten)</small></td></tr>
+  <tr><td><b>Priest</b><br><span class="badge g">Guide · Zabelix</span></td>
+      <td>Smite → Lightwell → Power Word: Shield → Power Infusion → Holy Nova → Holy Fire → Penance → Renew</td>
+      <td>Dispersion</td>
+      <td>Hand of Justice, Master Dragonslayer's Ring, Blackhand's Breadth, Charm of the Fated Hour, Ashen Band of Destruction, Band of Accuria / Elementium Signet, Eye of Hakkar / Choker of the Firelord / Sharktooth, Star of Mysteria</td></tr>
+  <tr><td><b>Rogue</b><br><span class="badge g">Guide · Yami</span></td>
+      <td>Eviscerate → Backstab → Blade Flurry <small>(nur einmal, nie hochleveln)</small></td>
+      <td>Adrenaline Rush, Gouge, Slice and Dice</td>
+      <td>Mark of the Chosen, Master Dragonslayer's Ring, The Reaper's Amulet, Blackhand's Breadth, Ring mit Selbstheilung</td></tr>
+  <tr><td><b>Warrior</b><br><span class="badge e">Schätzung</span></td>
+      <td>Whirlwind → Bladestorm → Cleave → Victory Rush → Thunder Clap → Shockwave → Heroic Throw → Mortal Strike → Bloodthirst</td>
+      <td>–</td><td rowspan="9">Master Dragonslayer's Ring, Mark of the Chosen, Blackhand's Breadth, Band of Acuria</td></tr>
+  <tr><td><b>Paladin</b><br><span class="badge e">Schätzung</span></td>
+      <td>Divine Storm → Consecration → Avenger's Shield → Sacred Shield → Holy Wrath → Hammer of the Righteous → Exorcism → Crusader Strike → Holy Shock</td><td>–</td></tr>
+  <tr><td><b>Hunter</b><br><span class="badge e">Schätzung</span></td>
+      <td>Multi-Shot → Volley → Explosive Shot → Explosive Trap → Aimed Shot → Chimera Shot → Rapid Fire → Immolation Trap → Kill Command → Arcane Shot</td><td>–</td></tr>
+  <tr><td><b>Warlock</b><br><span class="badge e">Schätzung</span></td>
+      <td>Rain of Fire → Corruption → Shadowflame → Drain Life → Hellfire → Chaos Bolt → Shadow Bolt → Unstable Affliction → Curse of Agony → Haunt</td><td>–</td></tr>
+  <tr><td><b>Shaman</b><br><span class="badge e">Schätzung</span></td>
+      <td>Chain Lightning → Magma Totem → Fire Nova → Lightning Shield → Lava Burst → Feral Spirit → Flame Shock → Riptide → Lightning Bolt → Searing Totem</td><td>–</td></tr>
+  <tr><td><b>Death Knight</b><br><span class="badge e">Schätzung</span></td>
+      <td>Death and Decay → Blood Boil → Howling Blast → Death Strike → Unholy Blight → Pestilence → Summon Gargoyle → Icebound Fortitude → Scourge Strike → Obliterate</td><td>–</td></tr>
+  <tr><td><b>Druid</b><br><span class="badge e">Schätzung</span></td>
+      <td>Hurricane → Starfall → Moonfire → Insect Swarm → Rejuvenation → Typhoon → Starfire → Swipe → Barkskin → Wild Growth</td><td>–</td></tr>
+  <tr><td><b>Monk</b><br><span class="badge e">Schätzung</span></td>
+      <td>Spinning Crane Kick → Rushing Jade Wind → Fists of Fury → Breath of Fire → Expel Harm → Strike of the Windlord → Keg Smash → Chi Burst → Rising Sun Kick → Fortifying Brew</td><td>–</td></tr>
+  <tr><td><b>Demon Hunter</b><br><span class="badge e">Schätzung</span></td>
+      <td>Blade Dance → Immolation Aura → Eye Beam → Throw Glaive → Blur → Chaos Nova → Sigil of Flame → Spirit Bomb → Soul Cleave → Chaos Strike</td><td>–</td></tr>
+</table>
+
+<h3 id="ap-mage">Magier: die Feinheiten aus dem Guide</h3>
+<ul>
+  <li><b>Pyroblast:</b> zuerst Schaden, dann Ziele, dann Abklingzeit. Ab 1,4 Sekunden zählt weniger Abklingzeit nicht mehr.</li>
+  <li><b>Fireball:</b> zuerst Abklingzeit, bis 0,4 Sekunden erreicht sind. Danach Schaden oder Ziele.</li>
+  <li><b>Master Dragonslayer's Ring:</b> nur, bis dein Held 100 % kritische Trefferchance hat.</li>
+  <li><b>Blackhand's Breadth:</b> erst ab 100 % kritischer Trefferchance. <b>Band of Accuria:</b> erst, wenn auch Echo bei 100 % ist.</li>
+  <li><b>Mark of the Chosen:</b> bis das getragene Stück 70 % gibt.</li>
+</ul>
+<p>Ein Stück, das gerade nicht auf der Wunschliste steht, wird nur nach seinen Werten beurteilt. Nennt das Spiel deine Werte nicht,
+gilt die Wunschliste wie in der Tabelle. Diese Regeln sind im Spiel noch nicht geprüft.</p>
+
+<h3 id="ap-selbst">Was du laut Guide selbst machen musst</h3>
+<ul>
+  <li><b>Priest:</b> Power Infusion verbannen, sobald es dauerhaft aktiv ist; Holy Nova verbannen, sobald es ca. 30 m Reichweite hat
+      (das kann AutoPick nicht messen – Maus auf die Karte und <kbd>B</kbd> drücken). Dispersion nur in schweren Heroics nehmen – AutoPick
+      empfiehlt, sie zu verbannen, du nimmst sie dann einfach mit ihrer Zahl.</li>
+  <li><b>Guides für Priest und Rogue:</b> Die Reihenfolge der Boni pro Zauber („erst Schaden, dann Ziele, dann Abklingzeit“) und
+      Prozent-Grenzen („bis 70 %“, „erst ab 100 % Crit“) beachtet AutoPick nicht.</li>
+  <li><b>Gear-Sets</b> auf einen Stern bringen usw. – AutoPick empfiehlt nur Karten.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="ap-anpassen">Profile anpassen <span class="tag t-ap">AutoPick</span></h2>
+<p><b>Am einfachsten im Spiel:</b> mit den Befehlen unter <a href="#ap-regeln">Eigene Regeln</a>. Das wirkt sofort, wird
+gespeichert und braucht kein <code>/reload</code>.</p>
+<p><b>Direkt in der Datei (nur für Geübte):</b> Die Profile stehen oben in <code>AutoPick.lua</code> (mit einem Texteditor
+öffnen). <b>Achtung:</b> Jedes Update und jedes Setup ersetzt diese Datei. Deine Änderungen in der Datei sind dann weg.
+Regeln, die du im Spiel per Befehl oder im Fenster setzt, bleiben erhalten. Ein Profil sieht so aus:</p>
+<pre><code>MAGE = {
+    name = "Fire Mage (myyst)",
+    spells = {
+        pyroblast   = 100,   -- je hoeher, desto lieber
+        fireball    = 95,
+        ice_barrier = 80,
+    },
+    once   = { blade_flurry = true },              -- nur einmal nehmen, nie hochleveln (optional)
+    banish = { ice_block = true, icy_veins = true },-- Verbannen empfehlen
+    jewels = {                                      -- Schmuck, wichtigstes zuerst
+        { "mark of the chosen", "mal der erwählten" },
+        { "master dragonslayer" },
+    },
+},</code></pre>
+<ul>
+  <li><b>Zaubernamen</b> sind die internen Namen in Kleinbuchstaben mit Unterstrich (z. B. <code>dragons_breath</code>).
+      Du siehst sie mit <code>/ap liste</code>.</li>
+  <li><b>Schmuck</b>: ein Stück des Namens in Kleinbuchstaben reicht. Zeigt dein Spiel deutsche Namen, den deutschen Teil
+      mit in die Klammer schreiben, z. B. <code>{ "blackhand", "schwarzfaust" }</code>. Die Reihenfolge der Liste zählt:
+      Platz 1 bekommt den größten Bonus (siehe <a href="#ap-schmuck">Schmuck bewerten</a>). Soll ein Schmuckstück immer gewinnen,
+      nimm im Spiel <code>/ap schmuck …</code>.</li>
+  <li>Nach dem Speichern im Spiel <code>/reload</code> eingeben oder das Spiel neu starten.
+      <b>Achtung:</b> <code>/reload</code> während eines Laufs startet den Lauf neu.</li>
+  <li>Bei zwei PCs die geänderte Datei auf beide kopieren.</li>
+</ul>
+
+<h2 id="ap-grenzen">Grenzen <span class="tag t-ap">AutoPick</span></h2>
+<ul>
+  <li><b>AutoPick nimmt nie von selbst eine Karte.</b> Es zeigt an, und du drückst eine Taste. Warum, steht unter
+      <a href="#ap-sperre">Was AutoPick macht</a>. Y wirkt nur in dem Moment, in dem du es selbst drückst.
+      Für Verbannen, Würfeln und Überspringen gilt die Sperre des Spiels sehr wahrscheinlich auch.</li>
+  <li><b>Noch nicht alles im Spiel geprüft:</b> Was bestätigt ist und was nicht, steht unter
+      <a href="#ap-stand">Stand der Prüfung</a>. Im Zweifel gilt die <b>Zahl auf der Markierung</b>.</li>
+  <li id="ap-tot"><b>Mitspieler tot, Karten lassen sich nicht wählen:</b> Im Koop hat das Spiel zweimal keine Wahl
+      angenommen, während der Host tot war. Solange die Karten offen sind, kann dein Held nicht laufen. Ist ein Mitspieler
+      tot, steht deshalb über der Auswahl rot <b>„Mitspieler tot: Esc drücken, später T“</b>. <kbd>Esc</kbd> legt den
+      Stufenaufstieg zurück. Lauf dann zum toten Mitspieler und bleib neben ihm stehen, bis er wieder lebt. Danach öffnet
+      <kbd>T</kbd> die Karten wieder. AutoPick zeigt das nur an, drücken musst du selbst. Schmuck aus Truhen lässt sich
+      nicht zurücklegen, dort kommt kein Hinweis. Ob Esc in dieser Lage immer hilft, ist im Spiel noch nicht bestätigt.</li>
+  <li id="ap-maus"><b>Maus über einer anderen Karte:</b> Bewegst du die Maus über eine andere Karte, wandert der
+      Auswahlrahmen des Spiels dorthin. <kbd>Enter</kbd> würde dann diese Karte nehmen. Y und die Zahl nehmen weiter die markierte Karte. Auch
+      die Pfeiltasten verschieben den Rahmen. AutoPick liest das mit und passt die Markierung an.</li>
+  <li><b>Statistik:</b> <code>/ap stats</code> zählt, was empfohlen wurde. Ob du die empfohlene Karte genommen hast, kann
+      AutoPick nicht sehen. Verbannen und Würfeln erkennt es an den Ladungen, Würfen und am Gold der nächsten Kartenauswahl.
+      Sinkt dein Gold aus einem anderen Grund, zählt das fälschlich als bezahlter Wurf.</li>
+  <li><b>Schmuckbewertung:</b> AutoPick kennt den Wortlaut der Karten auf Deutsch und Englisch. Ändert das Spiel einen
+      Text, erkennt AutoPick ihn nicht und bewertet die Karte nur nach Seltenheit. Mit <code>/ap werte</code> siehst du,
+      was es gelesen hat und was nicht.</li>
+  <li><b>Plätze freihalten</b> weiß nicht, welche Zauber du von Hand verbannt hast, und hält für sie weiter einen Platz frei.
+      Dann mit <code>/ap prio &lt;zauber&gt; 0</code> nachhelfen oder <code>/ap plätze aus</code>.</li>
+  <li><b>Schmucknamen:</b> Die meisten Stücke der Wunschlisten erkennt AutoPick an einem festen Namen des Spiels, in jeder
+      Sprache. Wird ein Stück trotzdem nicht erkannt, fehlt nur der Bonus der Wunschliste, und der Wert der Karte entscheidet.</li>
+  <li><b>Füller:</b> Die niedrigen Prioritäten der Startzauber und Füller sind geschätzt. Passt dir einer nicht, setz ihn
+      mit <code>/ap prio &lt;zauber&gt; 0</code> auf „nie“.</li>
+  <li><b>Verbannen</b> geht nur mit Banish-Ladungen (Talent <i>Banish</i> im Wisdom-Baum).</li>
+  <li><b>Würfeln für Gold</b> kostet Gold, das dir dann für Truhen fehlt. Am Anfang empfiehlt AutoPick höchstens 1 bezahlten
+      Wurf je Kartenauswahl (einstellbar bis 5). Alle Grenzen stehen unter <a href="#ap-gold">Würfeln für Gold</a>.</li>
+</ul>
+
+<h2 id="ap-probleme">Probleme lösen <span class="tag t-ap">AutoPick</span></h2>
+<table>
+  <tr><th>Problem</th><th>Lösung</th></tr>
+  <tr><td><code>/ap</code> unbekannt</td><td>Ordner liegt falsch: es muss <code>…\Interface\AddOns\AZSAutoPick\AutoPick.lua</code> geben (nicht doppelt verschachtelt). Spiel neu starten.</td></tr>
+  <tr><td>„Profil: eigene Regeln (kein Profil)“</td><td>Für die Klasse gibt es kein Profil. Ohne Regeln passt für AutoPick keine Karte. Es empfiehlt dann zuerst Würfeln, auch für Gold, und erst danach die seltenste Karte. Leg mit <code>/ap prio …</code> eigene Regeln an oder schalte so lange <code>/ap würfeln aus</code> und <code>/ap goldwürfeln aus</code>.</td></tr>
+  <tr><td>AutoPick wählt keine Karte</td><td>Das ist richtig so. AutoPick markiert nur die beste Karte. Du drückst <kbd>Y</kbd>, <kbd>Enter</kbd> oder die Zahl auf der Markierung. Der Grund steht unter <a href="#ap-sperre">Was AutoPick macht</a>.</td></tr>
+  <tr><td>Die Markierung fehlt</td><td>Ist das Addon geladen? <code>/ap status</code> muss „an“ und ein Profil zeigen. Steht dort „aus“, mit <code>/ap an</code> einschalten. Nach einer Installation oder einem Update das Spiel neu starten, es lädt Addons nur beim Start. Fehlt nur der Rahmen, steht die Empfehlung trotzdem im Chat.</td></tr>
+  <tr><td><kbd>Enter</kbd> nimmt eine andere Karte</td><td>Die Maus stand über einer anderen Karte, oder du hast den Rahmen mit den Pfeiltasten verschoben (siehe <a href="#ap-maus">Grenzen</a>). Die Zahl auf der Markierung drücken. Soll AutoPick den Auswahlrahmen gar nicht anfassen: <code>/ap rahmen aus</code>.</td></tr>
+  <tr><td><kbd>Y</kbd> nimmt die Karte nicht</td><td>Steht Y auf der Markierung? Wenn nicht, die Zahl drücken. Sonst: loslassen, eine Sekunde warten und einmal kurz drücken. Y zählt erst knapp eine Sekunde nach dem Erscheinen der Auswahl. Bei Überspringen und Verbannen gelten X und B.</td></tr>
+  <tr><td>„Y kam nicht an.“</td><td>Der Druck ging verloren, meist wegen einer Lauftaste zur gleichen Zeit. Lauftasten loslassen und noch einmal kurz Y drücken.</td></tr>
+  <tr><td>„Das Spiel hat Y dreimal nicht angenommen.“</td><td>Enter, die Zahl oder R drücken. Geht das auch nicht, legt <kbd>Esc</kbd> einen Stufenaufstieg zurück. Bei der nächsten Auswahl gilt Y wieder. Mit <code>/ap taste enter</code> bleibt es dauerhaft bei Enter und Zahl.</td></tr>
+  <tr><td>Beim Drücken von Y geht die Tasche auf</td><td>Dann waren gerade keine Karten offen. Noch einmal Y schließt sie.</td></tr>
+  <tr><td>Es empfiehlt Würfeln oder Überspringen zu oft</td><td><code>/ap würfeln aus</code> bzw. <code>/ap skip aus</code>. Oder mehr Zauber in die Liste aufnehmen: <code>/ap prio &lt;zauber&gt; 50</code>.</td></tr>
+  <tr><td>AutoPick empfiehlt, Gold auszugeben</td><td>Das ist das Würfeln für Gold. Bezahlt wird nur, wenn du <kbd>Y</kbd> oder <kbd>R</kbd> drückst. Die Empfehlung ausschalten mit <code>/ap goldwürfeln aus</code> oder im Fenster. Oder eine Reserve setzen: <code>/ap goldreserve 300</code>.</td></tr>
+  <tr><td>Es empfiehlt den falschen Schmuck</td><td>Bei offener Auswahl <code>/ap werte</code> eingeben und die Punkte ansehen. Den Fokus umstellen (<code>/ap fokus schaden</code> oder <code>schutz</code>) oder das Stück mit <code>/ap schmuck &lt;name&gt;</code> fest wünschen.</td></tr>
+  <tr><td>Es empfiehlt bei Schmuck Würfeln, obwohl eine gute Karte da war</td><td>AutoPick hat in keiner Karte etwas für deinen Fokus gefunden. Mit <code>/ap fokus beides</code> zählen Schaden und Schutz. Hilft das nicht, <code>/ap würfeln aus</code> und <code>/ap goldwürfeln aus</code>.</td></tr>
+  <tr><td>Es empfiehlt einen Nebenzauber nicht</td><td>Der Platz wird für einen Kernzauber freigehalten (steht im Chat). Abschalten mit <code>/ap plätze aus</code>.</td></tr>
+  <tr><td>Eigene Regeln sind nach dem Neustart weg</td><td>Das Spiel speichert sie beim Beenden. Wird es abgeschossen statt beendet, gehen Änderungen der letzten Sitzung verloren.</td></tr>
+  <tr><td>Es empfiehlt „falsch“</td><td>In der Chatzeile steht der Grund in Klammern. Mit <code>/ap liste</code> siehst du die geltenden Prioritäten. Fehlt der gewünschte Zauber dort oder hat er einen anderen internen Namen, das Profil anpassen. Bis dahin die gewünschte Karte einfach mit ihrer Zahl nehmen.</td></tr>
+  <tr><td>„Diesen Zauber gibt es für deine Klasse nicht“</td><td>Der Name ist falsch geschrieben oder gehört zu einer anderen Klasse. AutoPick nennt darunter passende Namen. <code>/ap liste</code> zeigt alle Zauber des Profils.</td></tr>
+  <tr><td>„Fehler bei der Bewertung. Für diese Auswahl gibt es keine Empfehlung.“</td><td>AutoPick ist bei dieser Kartenauswahl auf einen Fehler gestoßen und hält sich heraus. Nimm die Karte selbst. Der Text in der Klammer hilft dem, der AutoPick pflegt.</td></tr>
+  <tr><td>Lua-Fehlermeldung</td><td>Meist ein Tippfehler nach eigenem Anpassen (fehlendes Komma oder Klammer). Fehler steht in <code>…\UserData\Diagnostics\lua-errors.log</code>.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="mb-update">Updates</h2>
+<p>Updates kommen von GitHub. Beide Programme suchen bei jedem Start und danach alle 3 Stunden von selbst nach einer neuen
+Version. Du musst dafür nichts eintragen.</p>
+<ul>
+  <li><b>Installiert wird nur beim Start</b>, ein paar Sekunden nachdem das Fenster offen ist. Findet das Programm im
+      Betrieb etwas, steht es nur auf dem Knopf oben rechts („Update auf … verfügbar“). So startet mitten im Spiel nichts neu.</li>
+  <li><b>Nur mit Unterschrift:</b> Installiert wird nur ein Update mit der Unterschrift des Herausgebers. Fehlt sie oder
+      stimmt sie nicht, steht im Protokoll „Die Unterschrift des Updates fehlt oder ist ungültig. Es wird nichts
+      installiert.“ Das gilt auch für das Update von PC zu PC. Zusätzlich wird jede Datei mit einer Prüfsumme geprüft.</li>
+  <li><b>Erst zur Probe:</b> Die neue Programmdatei wird erst zur Probe gestartet. Besteht sie die Probe, wird sie eingesetzt,
+      und das Programm startet neu. Sonst bleibt die alte Version. Lässt sich die neue Version danach doch nicht starten,
+      kommt die alte zurück.</li>
+  <li><b>Nach dem Neustart:</b> Lief der Empfänger vorher, startet er von selbst wieder. Im Protokoll steht „Der Empfänger
+      lief vor dem Neustart und startet wieder von selbst.“ Multibox verbindet nach dem Neustart nur von selbst, wenn der
+      Schalter „Beim Start verbinden“ an ist. Sonst klickst du auf PC 1 einmal auf „Verbinden“.</li>
+  <li><b>Klappt es nicht:</b> Schlägt ein Update beim Start fehl, versucht das Programm es nach etwa einer Minute noch
+      einmal. Du kannst es auch im Update-Fenster von Hand anstoßen.</li>
+  <li>Oben rechts steht die Version, zum Beispiel „Version 1.6.0 · Update“. Ein Klick öffnet das Update-Fenster.
+      Dort kannst du von Hand suchen und installieren. Unter „Neu: …“ steht, was die Version bringt.</li>
+  <li>Willst du selbst entscheiden, schalte im Update-Fenster „Beim Start gefundene Updates gleich installieren“ aus.
+      Dann zeigt das Programm neue Versionen nur an.</li>
+  <li><b>AutoPick</b> wird mit erneuert. Das Setup merkt sich den Spielordner, dort sucht das Update nach AutoPick. Im Spiel
+      wirkt die neue Fassung nach einem Neustart des Spiels. Klappt es nicht, steht im Protokoll „AutoPick konnte nicht
+      erneuert werden (…). Das Programm wird trotzdem aktualisiert. Ist das Spiel offen? Dann nach dem Schließen noch
+      einmal nach Updates suchen.“ Findet das Programm AutoPick gar nicht, das Setup noch einmal ausführen.
+      Hast du die Datei <code>AutoPick.lua</code> selbst geändert, ersetzt das Update sie.</li>
+  <li>Die Anleitung neben dem Programm wird ebenfalls erneuert.</li>
+  <li>Einstellungen, Passwort und Tastenbelegung bleiben erhalten.</li>
+</ul>
+<p><b>Von einer älteren Version:</b> Version 1.5.3 holt sich die neue Version von selbst. Hast du eine noch ältere Version,
+führ einmal das neue Setup aus (siehe <a href="#setup">Installation mit dem Setup</a>). Dort steht auch, wie du zum
+ersten Mal installierst.</p>
+<p><b>Ohne GitHub, direkt von PC zu PC:</b> Das brauchst du nur, wenn du die Programme selbst baust. Der Ordner
+<code>update</code> entsteht beim Bauen und ist beim Setup nicht dabei. Deshalb ist der Schalter „Diesen PC als
+Update-Quelle freigeben“ bei dir normalerweise grau.</p>
+<ol>
+  <li><b>Auf dem PC mit der neuen Version:</b> Im Update-Fenster „Diesen PC als Update-Quelle freigeben“ einschalten.
+      Darunter steht die Adresse, zum Beispiel <code>http://100.76.1.2:47778</code>. Freigegeben wird nur über die
+      NetBird-Adresse oder die Adresse im Heimnetz. Hat der PC keine von beiden, steht im Protokoll „Freigabe nicht möglich: …“.</li>
+  <li><b>Auf dem anderen PC:</b> Diese Adresse im Update-Fenster unter „Eigene Update-Adresse“ eintragen und
+      „Nach Updates suchen“ klicken. Die IP allein reicht auch. Antwortet die Adresse nicht oder hat sie nichts Neueres,
+      sieht das Programm zusätzlich bei GitHub nach. Für GitHub allein das Feld wieder leeren.</li>
+</ol>
+<p>Ohne https nimmt das Programm Updates nur aus dem eigenen Netz an (NetBird, Heimnetz). Die Freigabe braucht
+<b>TCP 47778</b>. Fragt die Windows-Firewall beim Einschalten, den Zugriff erlauben.</p>
+
+<!-- ============================================================ -->
+<h2 id="sicherheit">Sicherheit &amp; Fairness</h2>
+<ul>
+  <li>Ohne das richtige Passwort nimmt der Empfänger nichts an; mit „Nur über NetBird annehmen“ lauscht er nur im NetBird-Netz.</li>
+  <li>Mit „Nur diese IP“ darf sich ausschließlich PC 1 verbinden.</li>
+  <li>Das Passwort steht verschlüsselt in der <code>.json</code>-Datei neben dem Programm. Lesen kann es nur dein
+      Windows-Benutzer auf diesem PC. Kopierst du die Datei auf einen anderen PC, musst du das Passwort dort neu eintragen.
+      Eine alte Datei mit lesbarem Passwort wird beim nächsten Speichern umgestellt. Klappt das Verschlüsseln nicht,
+      wird das Passwort gar nicht gespeichert, nie lesbar.</li>
+  <li>Beim Verbinden geht das Passwort nicht lesbar über die Leitung. Dafür müssen beide PCs die neue Version haben.
+      Hat sich PC 2 einmal auf die neue, geschützte Art angemeldet, schickt Multibox dieser Adresse das Passwort nie
+      mehr ungeschützt.</li>
+  <li>Ohne NetBird, nur im Heimnetz: Die Tasten gehen unverschlüsselt über die Leitung, auch Text, den du im Chat tippst.
+      Mit NetBird ist die ganze Verbindung verschlüsselt.</li>
+  <li>Nach einem falschen Passwort weist der Empfänger diese Adresse 1,5 Sekunden lang ab. Das bremst Ausprobieren.</li>
+  <li>Der Empfänger gibt nur weiter, was auf PC 1 gerade gedrückt wird. Er drückt selbst keine Taste.</li>
+  <li>Den Empfänger nur laufen lassen, solange du spielst: Wer verbunden ist, kann auf PC 2 Tasten drücken und die Maus bewegen.</li>
+</ul>
+<div class="warn"><b>Fair bleiben:</b> Multibox und AutoPick nur so nutzen, wie es euch erlaubt wurde – in eigenen, geschlossenen
+Lobbys mit euren eigenen Helden, nicht in offenen Läufen mit Fremden. Du spielst selbst; die Werkzeuge nehmen dir nur
+das Doppelt-Bedienen und das Heraussuchen der passenden Karte ab. Die Karte nimmst du selbst.</div>
+
+<h2 id="dateien">Dateien im Überblick</h2>
+<table>
+  <tr><th>Datei</th><th>Wohin</th><th>Zweck</th></tr>
+  <tr><td><code>Multibox-Setup.exe</code></td><td>beide PCs, einmal ausführen</td><td>Installiert alles Folgende von selbst</td></tr>
+  <tr><td><code>Multibox.exe</code></td><td>PC 1. Mit dem Setup: <code>%LOCALAPPDATA%\Programs\Multibox</code></td><td>Steuerung, Weiterleitung, Overlay</td></tr>
+  <tr><td><code>Multibox-Empfaenger.exe</code></td><td>PC 2. Mit dem Setup: <code>%LOCALAPPDATA%\Programs\Multibox</code></td><td>Empfängt Eingaben über NetBird</td></tr>
+  <tr><td><code>AZSAutoPick\</code></td><td>Beide PCs: <code>…\Interface\AddOns\</code></td><td>Karten-Empfehlung im Spiel</td></tr>
+  <tr><td><code>update\</code></td><td>nur bei dem, der die Programme selbst baut</td><td>Update-Paket mit <code>version.json</code></td></tr>
+  <tr><td><code>multibox_einstellungen.json</code></td><td>entsteht neben Multibox.exe</td><td>gespeicherte Einstellungen, Passwort verschlüsselt</td></tr>
+  <tr><td><code>empfaenger_einstellungen.json</code></td><td>entsteht neben dem Empfänger</td><td>gespeicherte Einstellungen, Passwort verschlüsselt</td></tr>
+  <tr><td><code>multibox.ini</code></td><td>legt das Setup neben die Programme</td><td>merkt sich den Spielordner, damit Updates AutoPick finden</td></tr>
+  <tr><td><code>Anleitung.html</code></td><td>neben den Programmen, im Startmenü unter „Multibox“ → „Anleitung“</td><td>diese Anleitung</td></tr>
+</table>
+
+</main>
+</body>
+</html>
